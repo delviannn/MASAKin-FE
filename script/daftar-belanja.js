@@ -75,7 +75,7 @@
     const input = document.getElementById("shopping-custom");
     const name = input.value.trim();
     if (!name) {
-      status.textContent = "Nama item tidak boleh kosong.";
+      status.textContent = "Nama barang tidak boleh kosong.";
       input.focus();
       return;
     }
@@ -90,7 +90,7 @@
     const nextItems = items.map((item, itemIndex) => itemIndex === index
       ? { ...item, checked: event.target.checked }
       : item);
-    save(nextItems, event.target.checked ? "Item ditandai selesai." : "Tanda selesai dihapus.");
+    save(nextItems, event.target.checked ? "Barang ditandai selesai." : "Tanda selesai dihapus.");
   });
 
   list.addEventListener("click", event => {
@@ -98,7 +98,7 @@
     if (!button) return;
     const index = Number(button.dataset.remove);
     const removed = items[index];
-    save(items.filter((_, itemIndex) => itemIndex !== index), `“${removed?.name || "Item"}” dihapus dari daftar belanja.`);
+    save(items.filter((_, itemIndex) => itemIndex !== index), `“${removed?.name || "Barang"}” dihapus dari daftar belanja.`);
   });
 
   document.getElementById("clear-shopping").addEventListener("click", () => {

@@ -13,7 +13,7 @@
 <body>
   <nav class="site-navbar navbar navbar-expand-lg" aria-label="Navigasi utama">
     <a class="site-brand" href="index.html"><img src="../assets/masakin-logo.jpeg" alt=""> <span>MASAKin</span></a>
-    <div class="site-nav-links nav flex-column"><a href="index.html">Dashboard</a><a href="kelola-resep.html">Resep</a><a href="filterbahan.html">Cari resep</a><a href="favorit.html">Favorit</a><a href="daftar-belanja.html">Daftar belanja</a><a href="laporan.html">Laporan</a><a href="rekapitulasibahan.html">Rekap bahan</a><a href="rekapitulasikategori.html">Rekap kategori</a><a href="rekapitulasifavorit.html">Rekap favorit</a><a href="profil.html">Profil</a></div>
+    <div class="site-nav-links nav flex-column"><a href="index.html">Beranda</a><a href="kelola-resep.html">Resep</a><a href="filterbahan.html">Cari resep</a><a href="favorit.html">Favorit</a><a href="daftar-belanja.html">Daftar belanja</a><a href="laporan.html">Laporan</a><a href="rekapitulasibahan.html">Rekap bahan</a><a href="rekapitulasikategori.html">Rekap kategori</a><a href="rekapitulasifavorit.html">Rekap favorit</a><a href="profil.html">Profil</a></div>
   </nav>
   <main class="manager container py-4">
     <header class="page-header">
@@ -37,7 +37,7 @@
 
         <div class="form-actions d-flex flex-wrap gap-2">
           <button class="btn btn-primary" type="submit">Cari resep</button>
-          <button id="clear-search" class="btn btn-outline-secondary secondary" type="button">Reset</button>
+          <button id="clear-search" class="btn btn-outline-secondary secondary" type="button">Atur ulang</button>
         </div>
       </form>
 
@@ -45,10 +45,10 @@
       <ul id="search-results" class="recipe-list row g-3"></ul>
     </section>
   </main>
-  <script src="../script/sample-data.js" defer></script>
-  <script src="../script/pencarian.js" defer></script>
-  <script src="../script/recipe-detail.js" defer></script>
+  <script type="application/x-masakin-app" data-src="../script/sample-data.js"></script>
+  <script type="application/x-masakin-app" data-src="../script/pencarian.js"></script>
+  <script type="application/x-masakin-app" data-src="../script/recipe-detail.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 <script src="../script/dashboard-return.js"></script>
-</body>
+<script src="../script/database-bridge.js"></script></body>
 </html>

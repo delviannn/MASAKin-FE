@@ -12,12 +12,12 @@ MASAKin adalah buku resep keluarga berbasis web untuk menyimpan resep, bahan, la
 
 ## Menjalankan aplikasi
 
-Buka `index.html` atau sajikan folder proyek ini menggunakan web server statis. Halaman awal mengarahkan ke login preview; isi nama pengguna dan kata sandi apa saja untuk membuka dashboard. Login ini hanya demonstrasi antarmuka, tidak memverifikasi identitas dan tidak menyimpan kredensial. Halaman aplikasi tetap dapat dibuka langsung, sehingga login bukan pengamanan akses. Tidak diperlukan proses build. Bootstrap 5.3.8 dimuat dari CDN, jadi koneksi internet diperlukan untuk styling dan komponen Bootstrap.
+Buka `index.html` atau sajikan folder proyek ini menggunakan web server. Halaman awal langsung membuka dashboard; aplikasi tidak memakai login. Untuk versi database di branch `feature/mysql-php-backend`, ikuti [panduan backend](backend/README.md). Tidak diperlukan proses build. Bootstrap 5.3.8 dimuat dari CDN, jadi koneksi internet diperlukan untuk styling dan komponen Bootstrap.
 
-Contoh resep akan dimuat pada penggunaan pertama. Resep, kategori, profil, dan daftar belanja disimpan di `localStorage` browser, sehingga data hanya tersedia pada browser dan perangkat yang sama.
+Contoh resep akan dimuat pada penggunaan pertama. Versi awal menyimpan resep, kategori, profil, dan daftar belanja di `localStorage` browser. Branch `feature/mysql-php-backend` menambahkan versi PHP/MySQL; lihat [panduan backend](backend/README.md) untuk menjalankannya dengan XAMPP.
 
 ## Catatan keamanan
 
-Aplikasi belum memiliki akun sungguhan atau server untuk menyinkronkan data. Login preview hanya memerlukan isian non-kosong; kata sandi disamarkan di kolom input dan tidak disimpan. Data resep dan profil tersimpan di `localStorage` browser. Jangan menyimpan kata sandi atau informasi sensitif di aplikasi. Nilai yang ditampilkan sebagai teks pada halaman di-escape untuk mencegah input pengguna diperlakukan sebagai markup HTML.
+Aplikasi tidak menggunakan akun atau login. Versi database lokal belum memiliki autentikasi API, jadi hanya cocok untuk pengembangan lokal. Jangan menyimpan informasi sensitif di aplikasi. Nilai yang ditampilkan sebagai teks pada halaman di-escape untuk mencegah input pengguna diperlakukan sebagai markup HTML.
 
 Pratinjau: [MASAKin](https://delviannn.github.io/MASAKin-FE/)
