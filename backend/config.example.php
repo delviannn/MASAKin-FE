@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-// Copy this file to config.php and update the local XAMPP credentials.
+// Isi alamat dan akun MySQL XAMPP di sini.
 return [
-    'host' => '127.0.0.1',
+    'alamat' => '127.0.0.1',
     'port' => 3306,
-    'database' => 'masakin',
-    'username' => 'root',
-    'password' => '',
+    'nama_database' => 'masakin',
+    'nama_pengguna' => 'root',
+    'kata_sandi' => '',
 ];
