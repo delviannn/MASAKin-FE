@@ -94,6 +94,12 @@
     };
   }
 
+  // GitHub Pages hanya menjalankan berkas statis, jadi preview memakai data browser.
+  if (location.hostname.endsWith("github.io")) {
+    muatSkrip();
+    return;
+  }
+
   window.masakinDatabaseReady = fetch(ALAMAT_API, { headers: { Accept: "application/json" } })
     .then(async tanggapan => {
       const dataDariApi = await tanggapan.json();
