@@ -20,4 +20,5 @@ Contoh resep akan dimuat pada penggunaan pertama. Resep, kategori, profil, dan d
 
 Aplikasi tidak menggunakan akun atau login. Data resep dan profil tersimpan di `localStorage` browser pada versi awal. Jangan menyimpan informasi sensitif di aplikasi. Nilai yang ditampilkan sebagai teks pada halaman di-escape untuk mencegah input pengguna diperlakukan sebagai markup HTML.
 
-Pratinjau: [MASAKin](https://delviannn.github.io/MASAKin-FE/)
+Pratinjau: https://delviannn.github.io/MASAKin-FE
+
