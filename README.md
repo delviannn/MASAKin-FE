@@ -12,13 +12,13 @@ MASAKin adalah buku resep keluarga berbasis web untuk menyimpan resep, bahan, la
 
 ## Menjalankan aplikasi
 
-Buka `index.html` atau sajikan folder proyek ini menggunakan web server statis. Halaman awal langsung membuka dashboard; login tidak digunakan. Tidak diperlukan proses build. Bootstrap 5.3.8 dimuat dari CDN, jadi koneksi internet diperlukan untuk styling dan komponen Bootstrap.
+Buka `index.html` atau sajikan folder proyek ini menggunakan web server. Halaman awal langsung membuka dashboard; aplikasi tidak memakai login. Untuk versi database di branch `feature/mysql-php-backend`, ikuti [panduan backend](backend/README.md). Tidak diperlukan proses build. Bootstrap 5.3.8 dimuat dari CDN, jadi koneksi internet diperlukan untuk styling dan komponen Bootstrap.
 
-Contoh resep akan dimuat pada penggunaan pertama. Resep, kategori, profil, dan daftar belanja disimpan di `localStorage` browser, sehingga data hanya tersedia pada browser dan perangkat yang sama.
+Contoh resep akan dimuat pada penggunaan pertama. Versi awal menyimpan resep, kategori, profil, dan daftar belanja di `localStorage` browser. Branch `feature/mysql-php-backend` menambahkan versi PHP/MySQL; lihat [panduan backend](backend/README.md) untuk menjalankannya dengan XAMPP.
 
 ## Catatan keamanan
 
-Aplikasi tidak menggunakan akun atau login. Data resep dan profil tersimpan di `localStorage` browser pada versi awal. Jangan menyimpan informasi sensitif di aplikasi. Nilai yang ditampilkan sebagai teks pada halaman di-escape untuk mencegah input pengguna diperlakukan sebagai markup HTML.
+Aplikasi tidak menggunakan akun atau login. Versi database lokal belum memiliki autentikasi API, jadi hanya cocok untuk pengembangan lokal. Jangan menyimpan informasi sensitif di aplikasi. Nilai yang ditampilkan sebagai teks pada halaman di-escape untuk mencegah input pengguna diperlakukan sebagai markup HTML.
 
-Pratinjau: https://delviannn.github.io/MASAKin-FE
+Pratinjau: [MASAKin](https://delviannn.github.io/MASAKin-FE)
 

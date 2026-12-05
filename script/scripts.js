@@ -217,7 +217,7 @@ function renderRecipeDetail(shouldScrollToTop = true) {
               return `<li class="ingredient-item">
                 <span>${escapeHtml(item)}</span>
                 <span class="item-actions">
-                  <button class="small-button" type="button" data-edit-ingredient="${index}">Edit</button>
+                  <button class="small-button" type="button" data-edit-ingredient="${index}">Ubah</button>
                   <button class="small-button" type="button" data-delete-ingredient="${index}">Hapus</button>
                 </span>
               </li>`;
