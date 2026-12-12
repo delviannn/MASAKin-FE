@@ -622,6 +622,14 @@ button:focus-visible {
   place-items: center;
 }
 
+.recipe-image-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .image-rice {
   background: #f0eeea;
 }
@@ -1170,6 +1178,8 @@ button:focus-visible {
 .recipe-detail-dialog__header h2 { margin: 0; color: #39312b; font-size: 24px; }
 .recipe-detail-dialog__close { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
 .recipe-detail-dialog__meta { margin: 12px 0 6px; color: var(--brown); font-size: 12px; font-weight: 700; }
+.recipe-detail-dialog__photo { display: block; width: 100%; max-height: 320px; margin: 14px 0; border-radius: 12px; object-fit: cover; }
+.recipe-detail-dialog__photo[hidden] { display: none; }
 .recipe-detail-dialog__description { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .recipe-detail-dialog__columns { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 22px; margin: 22px 0; }
 .recipe-detail-dialog__columns h3 { margin: 0 0 10px; color: #39312b; font-size: 16px; }
@@ -1219,3 +1229,18 @@ button:focus-visible {
 .filter-results .recipe-details > strong { color: #39312b; font-family: "Times New Roman", Times, serif; font-size: 16px; }
 .filter-results .recipe-details p { margin: 8px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
 @media (max-width:760px) { .filter-form .form-actions { grid-column: auto; } }
+
+.field select,
+.shopping-select,
+.filter-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 42px;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2379563e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 14px;
+  cursor: pointer;
+}
