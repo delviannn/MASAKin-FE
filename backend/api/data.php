@@ -50,8 +50,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
         $daftarResep = $koneksi->query(
             'SELECT resep.id, kategori.nama AS kategori, resep.nama,
-                    resep.deskripsi, resep.porsi, resep.waktu_masak AS waktu,
-                    resep.favorit
+                    resep.deskripsi, resep.foto, resep.porsi,
+                    resep.waktu_masak AS waktu, resep.favorit
              FROM resep
              LEFT JOIN kategori ON resep.kategori_id = kategori.id
              ORDER BY resep.id DESC'
@@ -62,6 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             $daftarResep[$nomor]['porsi'] = (int) $dataResep['porsi'];
             $daftarResep[$nomor]['waktu'] = (int) $dataResep['waktu'];
             $daftarResep[$nomor]['favorit'] = (bool) $dataResep['favorit'];
+            $daftarResep[$nomor]['foto'] = $dataResep['foto'] ?? '';
 
             $perintahBahan = $koneksi->prepare(
                 'SELECT bahan FROM bahan_resep WHERE id_resep = ? ORDER BY urutan'
@@ -164,6 +165,7 @@ try {
         $namaResep = $dataResep['nama'] ?? '';
         $kategoriResep = $dataResep['kategori'] ?? '';
         $deskripsiResep = $dataResep['deskripsi'] ?? '';
+        $fotoResep = $dataResep['foto'] ?? '';
         $porsiResep = $dataResep['porsi'] ?? 1;
         $waktuResep = $dataResep['waktu'] ?? 1;
         $favoritResep = !empty($dataResep['favorit']);
@@ -179,21 +181,21 @@ try {
 
         if ($idResepLama) {
             $perintahResep = $koneksi->prepare(
-                'INSERT INTO resep (id, kategori_id, nama, deskripsi, porsi, waktu_masak, favorit)
-                 VALUES (?, ?, ?, ?, ?, ?, ?)'
+                'INSERT INTO resep (id, kategori_id, nama, deskripsi, foto, porsi, waktu_masak, favorit)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
             );
             $perintahResep->execute([
-                $idResepLama, $idKategoriResep, $namaResep, $deskripsiResep,
+                $idResepLama, $idKategoriResep, $namaResep, $deskripsiResep, $fotoResep,
                 $porsiResep, $waktuResep, $favoritResep
             ]);
             $idResep = $idResepLama;
         } else {
             $perintahResep = $koneksi->prepare(
-                'INSERT INTO resep (kategori_id, nama, deskripsi, porsi, waktu_masak, favorit)
-                 VALUES (?, ?, ?, ?, ?, ?)'
+                'INSERT INTO resep (kategori_id, nama, deskripsi, foto, porsi, waktu_masak, favorit)
+                 VALUES (?, ?, ?, ?, ?, ?, ?)'
             );
             $perintahResep->execute([
-                $idKategoriResep, $namaResep, $deskripsiResep,
+                $idKategoriResep, $namaResep, $deskripsiResep, $fotoResep,
                 $porsiResep, $waktuResep, $favoritResep
             ]);
             $idResep = $koneksi->lastInsertId();
