@@ -21,6 +21,10 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[character]);
   const parseLines = value => String(value || "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const photoEditor = window.MasakinFoto.createEditor(
+    $("recipe-description"),
+    error => showMessage(error.message)
+  );
 
   function load() {
     const saved = localStorage.getItem(KEY);
@@ -226,12 +230,13 @@
     list.innerHTML = data.recipes.map(recipe => {
       const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
       const steps = Array.isArray(recipe.steps) ? recipe.steps : [];
-      return `<article class="card recipe-card col-12 col-md-6 col-xl-4" data-recipe-detail="${Number(recipe.id)}" tabindex="0" role="group" aria-label="Lihat detail ${esc(recipe.name)}; tekan Enter"><div class="recipe-image image-rice" aria-hidden="true"></div><div class="recipe-card-body"><span class="badge rounded-pill bg-light text-secondary recipe-category">${esc(recipe.category || "Tanpa kategori")}</span><strong class="recipe-title">${esc(recipe.name)}</strong><span class="recipe-description">${esc(recipe.description || "Belum ada deskripsi.")}</span><span class="recipe-meta"><span>◷ ${Number(recipe.time) || 0} menit</span><span>·</span><span>${Number(recipe.servings) || 1} porsi</span></span><span class="recipe-description recipe-details-preview">${ingredients.length} bahan · ${steps.length} langkah</span></div><div class="recipe-card-actions"><button class="btn btn-outline-secondary button button-secondary" type="button" data-portions="${Number(recipe.id)}" aria-expanded="false" aria-controls="portion-panel-${Number(recipe.id)}">Atur porsi &amp; bahan</button><button class="btn btn-outline-secondary button button-secondary" type="button" data-edit="${Number(recipe.id)}">Ubah resep</button><button class="btn btn-outline-secondary button button-secondary" type="button" data-delete="${Number(recipe.id)}">Hapus</button></div><section id="portion-panel-${Number(recipe.id)}" class="portion-panel" data-portion-panel="${Number(recipe.id)}" hidden><h3>Sesuaikan porsi</h3><label for="portion-value-${Number(recipe.id)}">Porsi yang diinginkan</label><div class="portion-control"><button type="button" data-serving-step="-1" aria-label="Kurangi porsi">−</button><input id="portion-value-${Number(recipe.id)}" class="form-control" type="number" min="1" max="100" value="${Number(recipe.servings) || 1}" data-serving-value aria-label="Jumlah porsi"><button type="button" data-serving-step="1" aria-label="Tambah porsi">+</button></div><p class="portion-note">Takaran dihitung dari resep asli (${Number(recipe.servings) || 1} porsi).</p><ul data-portion-ingredients>${ingredients.map(item => { const ingredient = readIngredient(item); return `<li><span>${esc(ingredient.name || "Bahan")}</span><strong>${esc([ingredient.quantity || "secukupnya", ingredient.unit].filter(Boolean).join(" "))}</strong></li>`; }).join("")}</ul></section></article>`;
+      return `<article class="card recipe-card col-12 col-md-6 col-xl-4" data-recipe-detail="${Number(recipe.id)}" tabindex="0" role="group" aria-label="Lihat detail ${esc(recipe.name)}; tekan Enter">${window.MasakinFoto.render(recipe.photo)}<div class="recipe-card-body"><span class="badge rounded-pill bg-light text-secondary recipe-category">${esc(recipe.category || "Tanpa kategori")}</span><strong class="recipe-title">${esc(recipe.name)}</strong><span class="recipe-description">${esc(recipe.description || "Belum ada deskripsi.")}</span><span class="recipe-meta"><span>◷ ${Number(recipe.time) || 0} menit</span><span>·</span><span>${Number(recipe.servings) || 1} porsi</span></span><span class="recipe-description recipe-details-preview">${ingredients.length} bahan · ${steps.length} langkah</span></div><div class="recipe-card-actions"><button class="btn btn-outline-secondary button button-secondary" type="button" data-portions="${Number(recipe.id)}" aria-expanded="false" aria-controls="portion-panel-${Number(recipe.id)}">Atur porsi &amp; bahan</button><button class="btn btn-outline-secondary button button-secondary" type="button" data-edit="${Number(recipe.id)}">Ubah resep</button><button class="btn btn-outline-secondary button button-secondary" type="button" data-delete="${Number(recipe.id)}">Hapus</button></div><section id="portion-panel-${Number(recipe.id)}" class="portion-panel" data-portion-panel="${Number(recipe.id)}" hidden><h3>Sesuaikan porsi</h3><label for="portion-value-${Number(recipe.id)}">Porsi yang diinginkan</label><div class="portion-control"><button type="button" data-serving-step="-1" aria-label="Kurangi porsi">−</button><input id="portion-value-${Number(recipe.id)}" class="form-control" type="number" min="1" max="100" value="${Number(recipe.servings) || 1}" data-serving-value aria-label="Jumlah porsi"><button type="button" data-serving-step="1" aria-label="Tambah porsi">+</button></div><p class="portion-note">Takaran dihitung dari resep asli (${Number(recipe.servings) || 1} porsi).</p><ul data-portion-ingredients>${ingredients.map(item => { const ingredient = readIngredient(item); return `<li><span>${esc(ingredient.name || "Bahan")}</span><strong>${esc([ingredient.quantity || "secukupnya", ingredient.unit].filter(Boolean).join(" "))}</strong></li>`; }).join("")}</ul></section></article>`;
     }).join("");
   }
 
   function reset() {
     form.reset();
+    photoEditor.set("");
     editingId = null;
     $("recipe-id").value = "";
     $("recipe-servings").value = "2";
@@ -250,6 +255,7 @@
       $("recipe-name").value = recipe.name || "";
       renderCategories(recipe.category);
       $("recipe-description").value = recipe.description || "";
+      photoEditor.set(recipe.photo);
       $("recipe-servings").value = recipe.servings || 2;
       $("recipe-time").value = recipe.time || 30;
       renderIngredients(Array.isArray(recipe.ingredients) ? recipe.ingredients : []);
@@ -421,6 +427,7 @@
       name,
       category: selectedCategory,
       description: String(values.get("description") || "").trim(),
+      photo: photoEditor.get(),
       servings,
       time,
       ingredients,
