@@ -6,13 +6,20 @@ Backend ini memakai MySQL/MariaDB melalui PDO. phpMyAdmin digunakan untuk mengim
 
 1. Salin seluruh folder proyek ke `C:\xampp\htdocs\MASAKin-FE` (bukan folder `backend` saja).
 2. Jalankan **Apache** dan **MySQL** dari XAMPP Control Panel.
-3. Jika ini instalasi baru, impor `backend/database.sql` melalui phpMyAdmin. Jika database lama sudah berisi data, jangan impor skema baru. Cadangkan database, lalu jalankan migrasi satu kali dari PowerShell:
+3. Jika ini instalasi baru, impor `backend/database.sql` melalui phpMyAdmin. Jika database lama sudah berisi data, jangan impor skema baru. Cadangkan database, lalu jalankan migrasi bahasa Indonesia satu kali dari PowerShell:
 
    ```powershell
    & "C:\xampp\mysql\bin\mysql.exe" -u root -e "source C:/xampp/htdocs/MASAKin-FE/backend/migrasi_ke_bahasa_indonesia.sql"
    ```
 
    Jika MySQL memakai kata sandi, tambahkan `-p` setelah `-u root`.
+   Untuk database lama, setelah migrasi bahasa Indonesia selesai, jalankan migrasi foto satu kali:
+
+   ```powershell
+   & "C:\xampp\mysql\bin\mysql.exe" -u root -e "source C:/xampp/htdocs/MASAKin-FE/backend/migrasi_foto_resep.sql"
+   ```
+
+   Jika MySQL memakai kata sandi, tambahkan `-p` setelah `-u root`. Jangan jalankan migrasi foto pada database baru yang telah dibuat dari `database.sql`.
 4. Salin `backend/config.example.php` menjadi `backend/config.php`, lalu sesuaikan host, nama database, username, dan password MySQL lokal.
 5. Pastikan ekstensi `pdo_mysql` aktif di PHP XAMPP.
 6. Buka `http://localhost/MASAKin-FE/backend/api/data.php`. Hasil awal berupa JSON kategori, resep, profil, dan daftar belanja.

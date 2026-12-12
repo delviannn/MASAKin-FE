@@ -14,6 +14,7 @@
       <button class="recipe-detail-dialog__close" type="button" aria-label="Tutup detail resep">&times;</button>
     </div>
     <p class="recipe-detail-dialog__meta"></p>
+    <img class="recipe-detail-dialog__photo" alt="" hidden>
     <p class="recipe-detail-dialog__description"></p>
     <div class="recipe-detail-dialog__columns">
       <section>
@@ -32,6 +33,7 @@
 
   const title = dialog.querySelector("#recipe-detail-title");
   const meta = dialog.querySelector(".recipe-detail-dialog__meta");
+  const photo = dialog.querySelector(".recipe-detail-dialog__photo");
   const description = dialog.querySelector(".recipe-detail-dialog__description");
   const ingredients = dialog.querySelector(".recipe-detail-dialog__ingredients");
   const steps = dialog.querySelector(".recipe-detail-dialog__steps");
@@ -76,6 +78,10 @@
       `${Number(recipe.time) || 0} menit`,
       `${Number(recipe.servings) || 1} porsi`
     ].join(" · ");
+    const photoSource = window.MasakinFoto?.source(recipe.photo) || "";
+    photo.hidden = !photoSource;
+    if (photoSource) photo.src = photoSource;
+    else photo.removeAttribute("src");
     description.textContent = recipe.description || "Belum ada deskripsi.";
     ingredients.innerHTML = Array.isArray(recipe.ingredients) && recipe.ingredients.length
       ? recipe.ingredients.map(item => `<li>${escapeHTML(ingredientText(item))}</li>`).join("")
