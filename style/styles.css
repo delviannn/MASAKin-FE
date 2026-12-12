@@ -186,21 +186,22 @@ a {
   justify-content: flex-end;
   gap: 17px;
   padding: 0 5.2%;
-  border-bottom: 1px solid var(--line);
-  background: rgba(255, 255, 255, .94);
+  border-bottom: 1px solid var(--brown-dark);
+  background: #62432f;
+  color: #ffffff;
   backdrop-filter: blur(12px);
 }
 
 .topbar-greeting {
   margin: 0;
-  color: #716960;
+  color: #ffffff;
   font-size: 11px;
   font-weight: 600;
 }
 
 .topbar-greeting span {
   margin-left: 5px;
-  color: #a69d93;
+  color: #e8ddd0;
 }
 
 .avatar {
