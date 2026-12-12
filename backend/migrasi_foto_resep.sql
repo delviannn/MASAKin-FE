@@ -1,0 +1,11 @@
+USE masakin;
+
+ALTER TABLE resep
+  ADD COLUMN foto LONGTEXT NULL;
+
+UPDATE resep
+SET foto = ''
+WHERE foto IS NULL;
+
+ALTER TABLE resep
+  MODIFY foto LONGTEXT NOT NULL;
