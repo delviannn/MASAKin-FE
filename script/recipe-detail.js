@@ -42,13 +42,17 @@
   let selectedRecipeId = null;
 
   function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[character]);
+    return String(value ?? "").replace(
+      /[&<>"']/g,
+      (character) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[character],
+    );
   }
 
   function loadData() {
@@ -63,11 +67,9 @@
   function ingredientText(item) {
     if (typeof item === "string") return item;
     if (!item || typeof item !== "object") return String(item ?? "");
-    return [
-      item.quantity ?? item.amount ?? "",
-      item.unit || "",
-      item.name || item.ingredient || ""
-    ].filter(Boolean).join(" ");
+    return [item.quantity ?? item.amount ?? "", item.unit || "", item.name || item.ingredient || ""]
+      .filter(Boolean)
+      .join(" ");
   }
 
   function render(recipe) {
@@ -76,28 +78,31 @@
     meta.textContent = [
       recipe.category || "Tanpa kategori",
       `${Number(recipe.time) || 0} menit`,
-      `${Number(recipe.servings) || 1} porsi`
+      `${Number(recipe.servings) || 1} porsi`,
     ].join(" · ");
     const photoSource = window.MasakinFoto?.source(recipe.photo) || "";
     photo.hidden = !photoSource;
     if (photoSource) photo.src = photoSource;
     else photo.removeAttribute("src");
     description.textContent = recipe.description || "Belum ada deskripsi.";
-    ingredients.innerHTML = Array.isArray(recipe.ingredients) && recipe.ingredients.length
-      ? recipe.ingredients.map(item => `<li>${escapeHTML(ingredientText(item))}</li>`).join("")
-      : "<li>Bahan belum dicatat.</li>";
-    steps.innerHTML = Array.isArray(recipe.steps) && recipe.steps.length
-      ? recipe.steps.map(item => `<li>${escapeHTML(item)}</li>`).join("")
-      : "<li>Langkah memasak belum dicatat.</li>";
+    ingredients.innerHTML =
+      Array.isArray(recipe.ingredients) && recipe.ingredients.length
+        ? recipe.ingredients.map((item) => `<li>${escapeHTML(ingredientText(item))}</li>`).join("")
+        : "<li>Bahan belum dicatat.</li>";
+    steps.innerHTML =
+      Array.isArray(recipe.steps) && recipe.steps.length
+        ? recipe.steps.map((item) => `<li>${escapeHTML(item)}</li>`).join("")
+        : "<li>Langkah memasak belum dicatat.</li>";
     favoriteButton.setAttribute("aria-pressed", String(recipe.favorite === true));
-    favoriteButton.textContent = recipe.favorite === true ? "★ Hapus dari favorit" : "☆ Tambah ke favorit";
+    favoriteButton.textContent =
+      recipe.favorite === true ? "★ Hapus dari favorit" : "☆ Tambah ke favorit";
     status.textContent = "";
   }
 
   function openRecipe(recipeId) {
     try {
       const data = loadData();
-      const recipe = data.recipes.find(item => String(item.id) === String(recipeId));
+      const recipe = data.recipes.find((item) => String(item.id) === String(recipeId));
       if (!recipe) {
         console.error("Detail resep tidak ditemukan:", recipeId);
         return;
@@ -114,22 +119,27 @@
     openRecipe(card?.dataset.recipeDetail);
   }
 
-  document.addEventListener("click", event => {
+  document.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-recipe-detail]");
     if (!trigger || event.target.closest("button, a, input, select, textarea, label")) return;
     openRecipe(trigger.dataset.recipeDetail);
   });
 
-  document.addEventListener("keydown", event => {
-    if (!event.target.matches("[data-recipe-detail]") ||
-        !["Enter", " "].includes(event.key) ||
-        event.target.matches("button, a, input, select, textarea")) return;
+  document.addEventListener("keydown", (event) => {
+    if (
+      !event.target.matches("[data-recipe-detail]") ||
+      !["Enter", " "].includes(event.key) ||
+      event.target.matches("button, a, input, select, textarea")
+    )
+      return;
     event.preventDefault();
     activateCard(event.target);
   });
 
-  dialog.querySelector(".recipe-detail-dialog__close").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", event => {
+  dialog
+    .querySelector(".recipe-detail-dialog__close")
+    .addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
 
@@ -137,20 +147,22 @@
     if (selectedRecipeId === null) return;
     try {
       const data = loadData();
-      const recipe = data.recipes.find(item => String(item.id) === String(selectedRecipeId));
+      const recipe = data.recipes.find((item) => String(item.id) === String(selectedRecipeId));
       if (!recipe) throw new Error("Resep tidak ditemukan.");
       const favorite = recipe.favorite !== true;
       const next = {
         ...data,
-        recipes: data.recipes.map(item => String(item.id) === String(selectedRecipeId)
-          ? { ...item, favorite }
-          : item)
+        recipes: data.recipes.map((item) =>
+          String(item.id) === String(selectedRecipeId) ? { ...item, favorite } : item,
+        ),
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       render({ ...recipe, favorite });
-      document.dispatchEvent(new CustomEvent("masakin:recipes-updated", {
-        detail: { recipeId: selectedRecipeId }
-      }));
+      document.dispatchEvent(
+        new CustomEvent("masakin:recipes-updated", {
+          detail: { recipeId: selectedRecipeId },
+        }),
+      );
     } catch (error) {
       console.error("Perubahan favorit gagal disimpan:", error);
       status.textContent = "Perubahan favorit gagal disimpan. Periksa penyimpanan browser.";

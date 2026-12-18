@@ -14,20 +14,29 @@
   let initialCategoryApplied = false;
 
   if (
-    !form || !recipeQueryInput || !ingredientQueryInput || !categorySelect ||
-    !status || !results || !resetButton
+    !form ||
+    !recipeQueryInput ||
+    !ingredientQueryInput ||
+    !categorySelect ||
+    !status ||
+    !results ||
+    !resetButton
   ) {
     throw new Error("Elemen pencarian bahan dan resep tidak ditemukan di filterbahan.html.");
   }
 
   function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[character]);
+    return String(value ?? "").replace(
+      /[&<>"']/g,
+      (character) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[character],
+    );
   }
 
   function loadData() {
@@ -59,21 +68,25 @@
 
   function ingredientsOf(recipe) {
     if (!Array.isArray(recipe.ingredients)) return [];
-    return recipe.ingredients.map(ingredient => {
-      if (typeof ingredient === "string") return ingredient;
-      if (!ingredient || typeof ingredient !== "object") return "";
-      return [
-        ingredient.quantity ?? ingredient.amount ?? "",
-        ingredient.unit || "",
-        ingredient.name || ingredient.ingredient || ""
-      ].filter(Boolean).join(" ");
-    }).filter(Boolean);
+    return recipe.ingredients
+      .map((ingredient) => {
+        if (typeof ingredient === "string") return ingredient;
+        if (!ingredient || typeof ingredient !== "object") return "";
+        return [
+          ingredient.quantity ?? ingredient.amount ?? "",
+          ingredient.unit || "",
+          ingredient.name || ingredient.ingredient || "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+      })
+      .filter(Boolean);
   }
 
   function renderCategoryOptions(categories) {
     const currentValue = categorySelect.value;
     categorySelect.replaceChildren(new Option("Semua kategori", ""));
-    categories.forEach(category => {
+    categories.forEach((category) => {
       categorySelect.add(new Option(category, category));
     });
     if (categories.includes(currentValue)) categorySelect.value = currentValue;
@@ -83,8 +96,8 @@
     const data = loadData();
     if (!data) return;
 
-    const categories = data.categories.filter(category =>
-      typeof category === "string" && category.trim()
+    const categories = data.categories.filter(
+      (category) => typeof category === "string" && category.trim(),
     );
     renderCategoryOptions(categories);
     if (!initialCategoryApplied) {
@@ -97,16 +110,16 @@
     const recipeQuery = recipeQueryInput.value.trim().toLocaleLowerCase("id");
     const ingredientQuery = ingredientQueryInput.value.trim().toLocaleLowerCase("id");
     const selectedCategory = categorySelect.value;
-    const matchingRecipes = data.recipes.filter(recipe => {
-      const recipeText = [
-        recipe.name || "",
-        recipe.description || "",
-        recipe.category || ""
-      ].join(" ").toLocaleLowerCase("id");
+    const matchingRecipes = data.recipes.filter((recipe) => {
+      const recipeText = [recipe.name || "", recipe.description || "", recipe.category || ""]
+        .join(" ")
+        .toLocaleLowerCase("id");
       const ingredientText = ingredientsOf(recipe).join(" ").toLocaleLowerCase("id");
-      return (!recipeQuery || recipeText.includes(recipeQuery)) &&
+      return (
+        (!recipeQuery || recipeText.includes(recipeQuery)) &&
         (!ingredientQuery || ingredientText.includes(ingredientQuery)) &&
-        (!selectedCategory || recipe.category === selectedCategory);
+        (!selectedCategory || recipe.category === selectedCategory)
+      );
     });
 
     status.textContent = `${matchingRecipes.length} dari ${data.recipes.length} resep ditemukan.`;
@@ -119,29 +132,35 @@
       return;
     }
 
-    results.innerHTML = matchingRecipes.map(recipe => {
-      const ingredients = ingredientsOf(recipe);
-      const steps = Array.isArray(recipe.steps) ? recipe.steps : [];
-      return `
+    results.innerHTML = matchingRecipes
+      .map((recipe) => {
+        const ingredients = ingredientsOf(recipe);
+        const steps = Array.isArray(recipe.steps) ? recipe.steps : [];
+        return `
         <li class="recipe-item col-12" data-recipe-detail="${Number(recipe.id)}" tabindex="0" role="button" aria-label="Lihat detail ${escapeHTML(recipe.name)}">
           <div class="recipe-details">
             <strong>${escapeHTML(recipe.name)}</strong>
             <span class="recipe-meta">${escapeHTML(recipe.category)} · ${Number(recipe.time) || 0} menit</span>
             <p>${escapeHTML(recipe.description || "Belum ada deskripsi.")}</p>
-            <p><strong>Bahan:</strong> ${ingredients.length
-              ? ingredients.map(escapeHTML).join(", ")
-              : "Belum ada bahan yang dicatat."}</p>
-            ${steps.length
-              ? `<p><strong>Langkah:</strong> ${steps.length} langkah memasak.</p>`
-              : ""}
+            <p><strong>Bahan:</strong> ${
+              ingredients.length
+                ? ingredients.map(escapeHTML).join(", ")
+                : "Belum ada bahan yang dicatat."
+            }</p>
+            ${
+              steps.length
+                ? `<p><strong>Langkah:</strong> ${steps.length} langkah memasak.</p>`
+                : ""
+            }
           </div>
           ${recipe.favorite === true ? `<span class="favorite-count">★ Menu Favorit</span>` : ""}
         </li>
       `;
-    }).join("");
+      })
+      .join("");
   }
 
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     renderResults();
   });
@@ -156,7 +175,7 @@
     recipeQueryInput.focus();
   });
 
-  window.addEventListener("storage", event => {
+  window.addEventListener("storage", (event) => {
     if (event.key === STORAGE_KEY) renderResults();
   });
 

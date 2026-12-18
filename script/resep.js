@@ -24,9 +24,7 @@
       if (!data || !Array.isArray(data.categories)) {
         throw new Error("Format daftar kategori MASAKin tidak sesuai.");
       }
-      return data.categories.filter(category =>
-        typeof category === "string" && category.trim()
-      );
+      return data.categories.filter((category) => typeof category === "string" && category.trim());
     } catch (error) {
       console.error("Daftar kategori MASAKin tidak valid:", error);
       return null;
@@ -43,9 +41,7 @@
   }
 
   const previousValue = categorySelect.value;
-  categorySelect.replaceChildren(...categories.map(category =>
-    new Option(category, category)
-  ));
+  categorySelect.replaceChildren(...categories.map((category) => new Option(category, category)));
   if (categories.includes(previousValue)) {
     categorySelect.value = previousValue;
   }

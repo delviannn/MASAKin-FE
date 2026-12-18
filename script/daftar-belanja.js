@@ -6,9 +6,18 @@
   const recipeSelect = document.getElementById("shopping-recipe");
   const list = document.getElementById("shopping-items");
   const status = document.getElementById("shopping-status");
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
+  const esc = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (character) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[character],
+    );
   let recipes;
   let items;
 
@@ -18,13 +27,21 @@
     return [
       ingredient.quantity ?? ingredient.amount ?? "",
       ingredient.unit || "",
-      ingredient.name || ingredient.ingredient || ""
-    ].filter(Boolean).join(" ").trim();
+      ingredient.name || ingredient.ingredient || "",
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .trim();
   }
 
   function render() {
     list.innerHTML = items.length
-      ? items.map((item, index) => `<li><input type="checkbox" data-check="${index}" ${item.checked ? "checked" : ""} aria-label="Tandai ${esc(item.name)} selesai"><span>${esc(item.name)}${item.source ? ` <span class="field-hint">· ${esc(item.source)}</span>` : ""}</span><button class="button-secondary" type="button" data-remove="${index}" aria-label="Hapus ${esc(item.name)}">Hapus</button></li>`).join("")
+      ? items
+          .map(
+            (item, index) =>
+              `<li><input type="checkbox" data-check="${index}" ${item.checked ? "checked" : ""} aria-label="Tandai ${esc(item.name)} selesai"><span>${esc(item.name)}${item.source ? ` <span class="field-hint">· ${esc(item.source)}</span>` : ""}</span><button class="button-secondary" type="button" data-remove="${index}" aria-label="Hapus ${esc(item.name)}">Hapus</button></li>`,
+          )
+          .join("")
       : '<li class="empty-state">Pilih resep untuk menambahkan bahannya ke daftar.</li>';
   }
 
@@ -44,7 +61,8 @@
 
   try {
     const recipeData = JSON.parse(localStorage.getItem(RECIPE_KEY) || '{"recipes":[]}');
-    if (!recipeData || !Array.isArray(recipeData.recipes)) throw new Error("Data resep tidak valid.");
+    if (!recipeData || !Array.isArray(recipeData.recipes))
+      throw new Error("Data resep tidak valid.");
     recipes = recipeData.recipes;
     const savedItems = JSON.parse(localStorage.getItem(KEY) || "[]");
     if (!Array.isArray(savedItems)) throw new Error("Format daftar belanja tidak valid.");
@@ -53,24 +71,32 @@
     console.error("Daftar belanja gagal dimuat:", error);
     recipes = [];
     items = [];
-    status.textContent = "Data daftar belanja tidak dapat dibaca. Periksa data yang tersimpan di browser.";
+    status.textContent =
+      "Data daftar belanja tidak dapat dibaca. Periksa data yang tersimpan di browser.";
   }
 
-  recipes.forEach(recipe => recipeSelect.add(new Option(recipe.name, String(recipe.id))));
+  recipes.forEach((recipe) => recipeSelect.add(new Option(recipe.name, String(recipe.id))));
   recipeSelect.addEventListener("change", () => {
-    const recipe = recipes.find(item => String(item.id) === recipeSelect.value);
+    const recipe = recipes.find((item) => String(item.id) === recipeSelect.value);
     if (!recipe) return;
     const nextItems = [...items];
-    (recipe.ingredients || []).map(ingredientText).filter(Boolean).forEach(name => {
-      if (!nextItems.some(item => item.name.toLocaleLowerCase("id") === name.toLocaleLowerCase("id"))) {
-        nextItems.push({ name, source: recipe.name, checked: false });
-      }
-    });
+    (recipe.ingredients || [])
+      .map(ingredientText)
+      .filter(Boolean)
+      .forEach((name) => {
+        if (
+          !nextItems.some(
+            (item) => item.name.toLocaleLowerCase("id") === name.toLocaleLowerCase("id"),
+          )
+        ) {
+          nextItems.push({ name, source: recipe.name, checked: false });
+        }
+      });
     recipeSelect.value = "";
     save(nextItems, `Bahan dari resep “${recipe.name}” ditambahkan ke daftar belanja.`);
   });
 
-  document.getElementById("shopping-add-form").addEventListener("submit", event => {
+  document.getElementById("shopping-add-form").addEventListener("submit", (event) => {
     event.preventDefault();
     const input = document.getElementById("shopping-custom");
     const name = input.value.trim();
@@ -79,26 +105,34 @@
       input.focus();
       return;
     }
-    if (save([...items, { name, source: "Tambahan", checked: false }], `“${name}” ditambahkan ke daftar belanja.`)) {
+    if (
+      save(
+        [...items, { name, source: "Tambahan", checked: false }],
+        `“${name}” ditambahkan ke daftar belanja.`,
+      )
+    ) {
       input.value = "";
     }
   });
 
-  list.addEventListener("change", event => {
+  list.addEventListener("change", (event) => {
     if (event.target.dataset.check === undefined) return;
     const index = Number(event.target.dataset.check);
-    const nextItems = items.map((item, itemIndex) => itemIndex === index
-      ? { ...item, checked: event.target.checked }
-      : item);
+    const nextItems = items.map((item, itemIndex) =>
+      itemIndex === index ? { ...item, checked: event.target.checked } : item,
+    );
     save(nextItems, event.target.checked ? "Barang ditandai selesai." : "Tanda selesai dihapus.");
   });
 
-  list.addEventListener("click", event => {
+  list.addEventListener("click", (event) => {
     const button = event.target.closest("[data-remove]");
     if (!button) return;
     const index = Number(button.dataset.remove);
     const removed = items[index];
-    save(items.filter((_, itemIndex) => itemIndex !== index), `“${removed?.name || "Barang"}” dihapus dari daftar belanja.`);
+    save(
+      items.filter((_, itemIndex) => itemIndex !== index),
+      `“${removed?.name || "Barang"}” dihapus dari daftar belanja.`,
+    );
   });
 
   document.getElementById("clear-shopping").addEventListener("click", () => {

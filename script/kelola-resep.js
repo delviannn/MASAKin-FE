@@ -16,23 +16,39 @@
   let data;
   let editingId = null;
   let editingCategory = null;
-  const $ = id => document.getElementById(id);
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
-  const parseLines = value => String(value || "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-  const photoEditor = window.MasakinFoto.createEditor(
-    $("recipe-description"),
-    error => showMessage(error.message)
+  const $ = (id) => document.getElementById(id);
+  const esc = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (character) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[character],
+    );
+  const parseLines = (value) =>
+    String(value || "")
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+  const photoEditor = window.MasakinFoto.createEditor($("recipe-description"), (error) =>
+    showMessage(error.message),
   );
 
   function load() {
     const saved = localStorage.getItem(KEY);
     if (!saved) return { categories: [...DEFAULT_CATEGORIES], recipes: [] };
     const parsed = JSON.parse(saved);
-    if (!parsed || !Array.isArray(parsed.categories) || !Array.isArray(parsed.recipes) ||
-      parsed.recipes.some(recipe => !recipe || typeof recipe !== "object") ||
-      parsed.categories.some(item => typeof item !== "string")) {
+    if (
+      !parsed ||
+      !Array.isArray(parsed.categories) ||
+      !Array.isArray(parsed.recipes) ||
+      parsed.recipes.some((recipe) => !recipe || typeof recipe !== "object") ||
+      parsed.categories.some((item) => typeof item !== "string")
+    ) {
       throw new Error("Data resep tidak valid.");
     }
     return parsed;
@@ -55,7 +71,7 @@
   }
 
   function renderCategories(selected = category.value) {
-    category.replaceChildren(...data.categories.map(item => new Option(item, item)));
+    category.replaceChildren(...data.categories.map((item) => new Option(item, item)));
     if (data.categories.includes(selected)) category.value = selected;
     renderCategoryManagement();
   }
@@ -74,11 +90,11 @@
       categoryManagement.textContent = "Belum ada kategori. Tambahkan kategori terlebih dahulu.";
       return;
     }
-    data.categories.forEach(name => {
+    data.categories.forEach((name) => {
       const row = document.createElement("div");
       row.className = "category-management-row";
       const label = document.createElement("span");
-      label.textContent = `${name} (${data.recipes.filter(recipe => recipe.category === name).length} resep)`;
+      label.textContent = `${name} (${data.recipes.filter((recipe) => recipe.category === name).length} resep)`;
       const renameButton = document.createElement("button");
       renameButton.className = "btn btn-outline-secondary button button-secondary";
       renameButton.type = "button";
@@ -104,7 +120,7 @@
     return {
       name: String(item?.name || item?.ingredient || ""),
       quantity: String(item?.quantity ?? item?.amount ?? ""),
-      unit: String(item?.unit || "")
+      unit: String(item?.unit || ""),
     };
   }
 
@@ -125,7 +141,7 @@
 
   function renderIngredients(ingredients = []) {
     ingredientList.replaceChildren();
-    ingredients.forEach(item => {
+    ingredients.forEach((item) => {
       const ingredient = readIngredient(item);
       const row = document.createElement("div");
       row.className = "item-editor-row ingredient-row";
@@ -151,7 +167,13 @@
     steps.forEach((step, index) => {
       const row = document.createElement("li");
       row.className = "item-editor-row step-row";
-      const instruction = createInput(`Langkah ${index + 1}`, String(step), "Tulis instruksi memasak", true, 240);
+      const instruction = createInput(
+        `Langkah ${index + 1}`,
+        String(step),
+        "Tulis instruksi memasak",
+        true,
+        240,
+      );
       instruction.input.dataset.stepInstruction = "";
       const actions = document.createElement("div");
       actions.className = "step-actions";
@@ -182,16 +204,17 @@
   }
 
   function ingredientValues() {
-    return [...ingredientList.querySelectorAll(".ingredient-row")].map(row => ({
+    return [...ingredientList.querySelectorAll(".ingredient-row")].map((row) => ({
       name: row.querySelector("[data-ingredient-name]").value.trim(),
       quantity: row.querySelector("[data-ingredient-quantity]").value.trim(),
-      unit: row.querySelector("[data-ingredient-unit]").value.trim()
+      unit: row.querySelector("[data-ingredient-unit]").value.trim(),
     }));
   }
 
   function stepValues() {
-    return [...stepList.querySelectorAll("[data-step-instruction]")]
-      .map(input => input.value.trim());
+    return [...stepList.querySelectorAll("[data-step-instruction]")].map((input) =>
+      input.value.trim(),
+    );
   }
 
   function scaleQuantity(quantity, factor) {
@@ -204,7 +227,9 @@
     else if (fraction && Number(fraction[2])) amount = Number(fraction[1]) / Number(fraction[2]);
     else if (decimal) amount = Number(value.replace(",", "."));
     else return value || "secukupnya";
-    return (Math.round(amount * factor * 100) / 100).toLocaleString("id-ID", { maximumFractionDigits: 2 });
+    return (Math.round(amount * factor * 100) / 100).toLocaleString("id-ID", {
+      maximumFractionDigits: 2,
+    });
   }
 
   function updatePortionPanel(recipe, servings) {
@@ -213,25 +238,36 @@
     const original = Math.max(1, Number(recipe.servings) || 1);
     const target = Math.min(100, Math.max(1, Number(servings) || original));
     panel.querySelector("[data-serving-value]").value = target;
-    panel.querySelector("[data-portion-ingredients]").innerHTML = (Array.isArray(recipe.ingredients) ? recipe.ingredients : [])
-      .map(item => {
+    panel.querySelector("[data-portion-ingredients]").innerHTML = (
+      Array.isArray(recipe.ingredients) ? recipe.ingredients : []
+    )
+      .map((item) => {
         const ingredient = readIngredient(item);
         return `<li><span>${esc(ingredient.name || "Bahan")}</span><strong>${esc([scaleQuantity(ingredient.quantity, target / original), ingredient.unit].filter(Boolean).join(" "))}</strong></li>`;
-      }).join("");
+      })
+      .join("");
   }
 
   function render() {
     renderCategories();
     $("recipe-count").textContent = `${data.recipes.length} resep`;
     if (!data.recipes.length) {
-      list.innerHTML = '<div class="empty-state">Belum ada resep. Tekan “Tambah resep” untuk menambahkan resep pertama.</div>';
+      list.innerHTML =
+        '<div class="empty-state">Belum ada resep. Tekan “Tambah resep” untuk menambahkan resep pertama.</div>';
       return;
     }
-    list.innerHTML = data.recipes.map(recipe => {
-      const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
-      const steps = Array.isArray(recipe.steps) ? recipe.steps : [];
-      return `<article class="card recipe-card col-12 col-md-6 col-xl-4" data-recipe-detail="${Number(recipe.id)}" tabindex="0" role="group" aria-label="Lihat detail ${esc(recipe.name)}; tekan Enter">${window.MasakinFoto.render(recipe.photo)}<div class="recipe-card-body"><span class="badge rounded-pill bg-light text-secondary recipe-category">${esc(recipe.category || "Tanpa kategori")}</span><strong class="recipe-title">${esc(recipe.name)}</strong><span class="recipe-description">${esc(recipe.description || "Belum ada deskripsi.")}</span><span class="recipe-meta"><span>◷ ${Number(recipe.time) || 0} menit</span><span>·</span><span>${Number(recipe.servings) || 1} porsi</span></span><span class="recipe-description recipe-details-preview">${ingredients.length} bahan · ${steps.length} langkah</span></div><div class="recipe-card-actions"><button class="btn btn-outline-secondary button button-secondary" type="button" data-portions="${Number(recipe.id)}" aria-expanded="false" aria-controls="portion-panel-${Number(recipe.id)}">Atur porsi &amp; bahan</button><button class="btn btn-outline-secondary button button-secondary" type="button" data-edit="${Number(recipe.id)}">Ubah resep</button><button class="btn btn-outline-secondary button button-secondary" type="button" data-delete="${Number(recipe.id)}">Hapus</button></div><section id="portion-panel-${Number(recipe.id)}" class="portion-panel" data-portion-panel="${Number(recipe.id)}" hidden><h3>Sesuaikan porsi</h3><label for="portion-value-${Number(recipe.id)}">Porsi yang diinginkan</label><div class="portion-control"><button type="button" data-serving-step="-1" aria-label="Kurangi porsi">−</button><input id="portion-value-${Number(recipe.id)}" class="form-control" type="number" min="1" max="100" value="${Number(recipe.servings) || 1}" data-serving-value aria-label="Jumlah porsi"><button type="button" data-serving-step="1" aria-label="Tambah porsi">+</button></div><p class="portion-note">Takaran dihitung dari resep asli (${Number(recipe.servings) || 1} porsi).</p><ul data-portion-ingredients>${ingredients.map(item => { const ingredient = readIngredient(item); return `<li><span>${esc(ingredient.name || "Bahan")}</span><strong>${esc([ingredient.quantity || "secukupnya", ingredient.unit].filter(Boolean).join(" "))}</strong></li>`; }).join("")}</ul></section></article>`;
-    }).join("");
+    list.innerHTML = data.recipes
+      .map((recipe) => {
+        const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
+        const steps = Array.isArray(recipe.steps) ? recipe.steps : [];
+        return `<article class="card recipe-card col-12 col-md-6 col-xl-4" data-recipe-detail="${Number(recipe.id)}" tabindex="0" role="group" aria-label="Lihat detail ${esc(recipe.name)}; tekan Enter">${window.MasakinFoto.render(recipe.photo)}<div class="recipe-card-body"><span class="badge rounded-pill bg-light text-secondary recipe-category">${esc(recipe.category || "Tanpa kategori")}</span><strong class="recipe-title">${esc(recipe.name)}</strong><span class="recipe-description">${esc(recipe.description || "Belum ada deskripsi.")}</span><span class="recipe-meta"><span>◷ ${Number(recipe.time) || 0} menit</span><span>·</span><span>${Number(recipe.servings) || 1} porsi</span></span><span class="recipe-description recipe-details-preview">${ingredients.length} bahan · ${steps.length} langkah</span></div><div class="recipe-card-actions"><button class="btn btn-outline-secondary button button-secondary" type="button" data-portions="${Number(recipe.id)}" aria-expanded="false" aria-controls="portion-panel-${Number(recipe.id)}">Atur porsi &amp; bahan</button><button class="btn btn-outline-secondary button button-secondary" type="button" data-edit="${Number(recipe.id)}">Ubah resep</button><button class="btn btn-outline-secondary button button-secondary" type="button" data-delete="${Number(recipe.id)}">Hapus</button></div><section id="portion-panel-${Number(recipe.id)}" class="portion-panel" data-portion-panel="${Number(recipe.id)}" hidden><h3>Sesuaikan porsi</h3><label for="portion-value-${Number(recipe.id)}">Porsi yang diinginkan</label><div class="portion-control"><button type="button" data-serving-step="-1" aria-label="Kurangi porsi">−</button><input id="portion-value-${Number(recipe.id)}" class="form-control" type="number" min="1" max="100" value="${Number(recipe.servings) || 1}" data-serving-value aria-label="Jumlah porsi"><button type="button" data-serving-step="1" aria-label="Tambah porsi">+</button></div><p class="portion-note">Takaran dihitung dari resep asli (${Number(recipe.servings) || 1} porsi).</p><ul data-portion-ingredients>${ingredients
+          .map((item) => {
+            const ingredient = readIngredient(item);
+            return `<li><span>${esc(ingredient.name || "Bahan")}</span><strong>${esc([ingredient.quantity || "secukupnya", ingredient.unit].filter(Boolean).join(" "))}</strong></li>`;
+          })
+          .join("")}</ul></section></article>`;
+      })
+      .join("");
   }
 
   function reset() {
@@ -302,9 +338,12 @@
       showMessage("Nama kategori harus berisi 1–40 karakter.");
       return;
     }
-    if (data.categories.some(item =>
-      item !== editingCategory && item.toLocaleLowerCase("id") === name.toLocaleLowerCase("id")
-    )) {
+    if (
+      data.categories.some(
+        (item) =>
+          item !== editingCategory && item.toLocaleLowerCase("id") === name.toLocaleLowerCase("id"),
+      )
+    ) {
       showMessage("Kategori tersebut sudah tersedia.");
       return;
     }
@@ -312,8 +351,10 @@
     if (editingCategory) {
       const oldName = editingCategory;
       const next = {
-        categories: data.categories.map(item => item === oldName ? name : item),
-        recipes: data.recipes.map(recipe => recipe.category === oldName ? { ...recipe, category: name } : recipe)
+        categories: data.categories.map((item) => (item === oldName ? name : item)),
+        recipes: data.recipes.map((recipe) =>
+          recipe.category === oldName ? { ...recipe, category: name } : recipe,
+        ),
       };
       if (save(next)) {
         categoryForm.hidden = true;
@@ -332,14 +373,14 @@
     }
   });
 
-  $("toggle-categories").addEventListener("click", event => {
+  $("toggle-categories").addEventListener("click", (event) => {
     const button = event.currentTarget;
     const expanded = button.getAttribute("aria-expanded") === "true";
     button.setAttribute("aria-expanded", String(!expanded));
     categoryManagement.hidden = expanded;
   });
 
-  categoryManagement.addEventListener("click", event => {
+  categoryManagement.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
     const oldName = button.dataset.renameCategory ?? button.dataset.deleteCategory;
@@ -348,13 +389,15 @@
       openCategoryForm(oldName);
       return;
     }
-    const uses = data.recipes.some(recipe => recipe.category === oldName);
+    const uses = data.recipes.some((recipe) => recipe.category === oldName);
     if (uses) {
-      showMessage(`Kategori “${oldName}” masih digunakan resep. Ubah kategorinya sebelum menghapus.`);
+      showMessage(
+        `Kategori “${oldName}” masih digunakan resep. Ubah kategorinya sebelum menghapus.`,
+      );
       return;
     }
     if (!confirm(`Hapus kategori “${oldName}”?`)) return;
-    const next = { ...data, categories: data.categories.filter(name => name !== oldName) };
+    const next = { ...data, categories: data.categories.filter((name) => name !== oldName) };
     if (save(next)) {
       render();
       showMessage(`Kategori “${oldName}” berhasil dihapus.`);
@@ -366,10 +409,12 @@
     ingredientList.querySelector(".ingredient-row:last-child [data-ingredient-name]").focus();
   });
 
-  ingredientList.addEventListener("click", event => {
+  ingredientList.addEventListener("click", (event) => {
     if (!event.target.closest("[data-remove-ingredient]")) return;
     const values = ingredientValues();
-    const index = [...ingredientList.querySelectorAll(".ingredient-row")].indexOf(event.target.closest(".ingredient-row"));
+    const index = [...ingredientList.querySelectorAll(".ingredient-row")].indexOf(
+      event.target.closest(".ingredient-row"),
+    );
     values.splice(index, 1);
     renderIngredients(values);
     showMessage("Bahan dihapus dari formulir. Simpan resep untuk menerapkan perubahan.");
@@ -380,7 +425,7 @@
     stepList.querySelector(".step-row:last-child [data-step-instruction]").focus();
   });
 
-  stepList.addEventListener("click", event => {
+  stepList.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
     const rows = [...stepList.querySelectorAll(".step-row")];
@@ -401,7 +446,7 @@
     }
   });
 
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const values = new FormData(form);
@@ -411,19 +456,31 @@
     const time = Number(values.get("time"));
     const ingredients = ingredientValues();
     const steps = stepValues();
-    if (!name || !data.categories.includes(selectedCategory) ||
-      !Number.isInteger(servings) || servings < 1 || servings > 20 ||
-      !Number.isInteger(time) || time < 1 || time > 1440) {
+    if (
+      !name ||
+      !data.categories.includes(selectedCategory) ||
+      !Number.isInteger(servings) ||
+      servings < 1 ||
+      servings > 20 ||
+      !Number.isInteger(time) ||
+      time < 1 ||
+      time > 1440
+    ) {
       showMessage("Periksa nama, kategori, porsi, dan waktu memasak resep.");
       return;
     }
-    if (!ingredients.length || ingredients.some(item => !item.name || !item.quantity) || !steps.length || steps.some(step => !step)) {
+    if (
+      !ingredients.length ||
+      ingredients.some((item) => !item.name || !item.quantity) ||
+      !steps.length ||
+      steps.some((step) => !step)
+    ) {
       showMessage("Tambahkan minimal satu bahan (nama dan jumlah) serta satu langkah memasak.");
       return;
     }
-    const previous = data.recipes.find(item => item.id === editingId);
+    const previous = data.recipes.find((item) => item.id === editingId);
     const recipe = {
-      id: previous?.id ?? Math.max(0, ...data.recipes.map(item => Number(item.id) || 0)) + 1,
+      id: previous?.id ?? Math.max(0, ...data.recipes.map((item) => Number(item.id) || 0)) + 1,
       name,
       category: selectedCategory,
       description: String(values.get("description") || "").trim(),
@@ -432,13 +489,13 @@
       time,
       ingredients,
       steps,
-      favorite: previous?.favorite === true
+      favorite: previous?.favorite === true,
     };
     const next = {
       ...data,
       recipes: previous
-        ? data.recipes.map(item => item.id === previous.id ? recipe : item)
-        : [recipe, ...data.recipes]
+        ? data.recipes.map((item) => (item.id === previous.id ? recipe : item))
+        : [recipe, ...data.recipes],
     };
     if (save(next)) {
       panel.hidden = true;
@@ -448,11 +505,13 @@
     }
   });
 
-  list.addEventListener("click", event => {
+  list.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
     if (button.dataset.portions !== undefined) {
-      const recipe = data.recipes.find(item => Number(item.id) === Number(button.dataset.portions));
+      const recipe = data.recipes.find(
+        (item) => Number(item.id) === Number(button.dataset.portions),
+      );
       const panel = list.querySelector(`[data-portion-panel="${Number(button.dataset.portions)}"]`);
       if (!recipe || !panel) return;
       panel.hidden = !panel.hidden;
@@ -464,35 +523,38 @@
       const panel = button.closest("[data-portion-panel]");
       const input = panel?.querySelector("[data-serving-value]");
       if (!input) return;
-      input.value = Math.min(100, Math.max(1, Number(input.value || 1) + Number(button.dataset.servingStep)));
+      input.value = Math.min(
+        100,
+        Math.max(1, Number(input.value || 1) + Number(button.dataset.servingStep)),
+      );
       input.dispatchEvent(new Event("input", { bubbles: true }));
       return;
     }
     const id = Number(button.dataset.edit ?? button.dataset.delete);
     if (button.dataset.edit !== undefined) {
-      const recipe = data.recipes.find(item => Number(item.id) === id);
+      const recipe = data.recipes.find((item) => Number(item.id) === id);
       if (recipe) openForm(recipe);
       return;
     }
     if (button.dataset.delete !== undefined) {
-      const recipe = data.recipes.find(item => Number(item.id) === id);
+      const recipe = data.recipes.find((item) => Number(item.id) === id);
       if (!recipe || !confirm(`Hapus resep “${recipe.name}”?`)) return;
-      if (save({ ...data, recipes: data.recipes.filter(item => item.id !== id) })) {
+      if (save({ ...data, recipes: data.recipes.filter((item) => item.id !== id) })) {
         render();
         showMessage(`Resep “${recipe.name}” berhasil dihapus.`);
       }
     }
   });
 
-  list.addEventListener("input", event => {
+  list.addEventListener("input", (event) => {
     const input = event.target.closest("[data-serving-value]");
     if (!input) return;
     const recipeId = Number(input.closest("[data-portion-panel]").dataset.portionPanel);
-    const recipe = data.recipes.find(item => Number(item.id) === recipeId);
+    const recipe = data.recipes.find((item) => Number(item.id) === recipeId);
     if (recipe) updatePortionPanel(recipe, input.value);
   });
 
-  window.addEventListener("storage", event => {
+  window.addEventListener("storage", (event) => {
     if (event.key !== KEY) return;
     try {
       data = load();

@@ -3,13 +3,18 @@
 
   const MAX_DIMENSION = 800;
   const JPEG_DATA_URL = /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/;
-  const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[character]);
+  const escapeHTML = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (character) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[character],
+    );
 
   function source(value) {
     return typeof value === "string" && JPEG_DATA_URL.test(value) ? value : "";
@@ -97,7 +102,7 @@
 
     return {
       get: () => current,
-      set
+      set,
     };
   }
 

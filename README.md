@@ -21,4 +21,3 @@ Contoh resep akan dimuat pada penggunaan pertama. Versi awal menyimpan resep, ka
 Aplikasi tidak menggunakan akun atau login. Versi database lokal belum memiliki autentikasi API, jadi hanya cocok untuk pengembangan lokal. Jangan menyimpan informasi sensitif di aplikasi. Nilai yang ditampilkan sebagai teks pada halaman di-escape untuk mencegah input pengguna diperlakukan sebagai markup HTML.
 
 Pratinjau: [MASAKin](https://delviannn.github.io/MASAKin-FE)
-

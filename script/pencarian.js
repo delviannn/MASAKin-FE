@@ -15,13 +15,17 @@
   }
 
   function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[character]);
+    return String(value ?? "").replace(
+      /[&<>"']/g,
+      (character) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[character],
+    );
   }
 
   function loadData() {
@@ -53,11 +57,9 @@
 
   function renderCategoryOptions(categories) {
     const currentValue = categorySelect.value;
-    categorySelect.innerHTML = `<option value="">Semua kategori</option>${
-      categories.map(category =>
-        `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`
-      ).join("")
-    }`;
+    categorySelect.innerHTML = `<option value="">Semua kategori</option>${categories
+      .map((category) => `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`)
+      .join("")}`;
     if (categories.includes(currentValue)) categorySelect.value = currentValue;
   }
 
@@ -68,9 +70,11 @@
     renderCategoryOptions(data.categories);
     const query = queryInput.value.trim().toLocaleLowerCase("id");
     const category = categorySelect.value;
-    const matchingRecipes = data.recipes.filter(recipe => {
-      const text = `${recipe.name || ""} ${recipe.description || ""} ${recipe.category || ""}`
-        .toLocaleLowerCase("id");
+    const matchingRecipes = data.recipes.filter((recipe) => {
+      const text =
+        `${recipe.name || ""} ${recipe.description || ""} ${recipe.category || ""}`.toLocaleLowerCase(
+          "id",
+        );
       return text.includes(query) && (!category || recipe.category === category);
     });
 
@@ -85,7 +89,9 @@
       return;
     }
 
-    results.innerHTML = matchingRecipes.map(recipe => `
+    results.innerHTML = matchingRecipes
+      .map(
+        (recipe) => `
       <li class="recipe-item col-12" data-recipe-detail="${Number(recipe.id)}" tabindex="0" role="button" aria-label="Lihat detail ${escapeHTML(recipe.name)}">
         <div class="recipe-details">
           <strong>${escapeHTML(recipe.name)}</strong>
@@ -94,10 +100,12 @@
         </div>
         ${recipe.favorite === true ? `<span class="favorite-count">★ Menu Favorit</span>` : ""}
       </li>
-    `).join("");
+    `,
+      )
+      .join("");
   }
 
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     renderResults();
   });

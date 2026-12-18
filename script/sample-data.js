@@ -12,9 +12,19 @@
       description: "Nasi goreng praktis untuk makan malam keluarga.",
       servings: 2,
       time: 20,
-      ingredients: ["1 piring nasi putih", "1 butir telur", "2 siung bawang putih", "2 sdm kecap manis"],
-      steps: ["Cincang bawang putih.", "Tumis bawang putih sampai harum.", "Masukkan telur lalu orak-arik.", "Tambahkan nasi dan kecap, lalu aduk rata."],
-      favorite: true
+      ingredients: [
+        "1 piring nasi putih",
+        "1 butir telur",
+        "2 siung bawang putih",
+        "2 sdm kecap manis",
+      ],
+      steps: [
+        "Cincang bawang putih.",
+        "Tumis bawang putih sampai harum.",
+        "Masukkan telur lalu orak-arik.",
+        "Tambahkan nasi dan kecap, lalu aduk rata.",
+      ],
+      favorite: true,
     },
     {
       id: 2,
@@ -23,9 +33,20 @@
       description: "Sup hangat dengan ayam, wortel, dan kentang.",
       servings: 4,
       time: 45,
-      ingredients: ["250 g daging ayam", "1 buah wortel", "1 buah kentang", "1 batang daun bawang", "750 ml air"],
-      steps: ["Potong ayam dan sayuran.", "Rebus ayam sampai matang.", "Masukkan wortel dan kentang, masak sampai empuk.", "Tambahkan daun bawang dan bumbu."],
-      favorite: false
+      ingredients: [
+        "250 g daging ayam",
+        "1 buah wortel",
+        "1 buah kentang",
+        "1 batang daun bawang",
+        "750 ml air",
+      ],
+      steps: [
+        "Potong ayam dan sayuran.",
+        "Rebus ayam sampai matang.",
+        "Masukkan wortel dan kentang, masak sampai empuk.",
+        "Tambahkan daun bawang dan bumbu.",
+      ],
+      favorite: false,
     },
     {
       id: 3,
@@ -34,9 +55,20 @@
       description: "Camilan manis dengan lapisan tepung yang renyah.",
       servings: 4,
       time: 15,
-      ingredients: ["3 buah pisang", "100 g tepung terigu", "1 sdm gula", "Air secukupnya", "Minyak untuk menggoreng"],
-      steps: ["Campur tepung, gula, dan air.", "Potong pisang sesuai selera.", "Baluri pisang dengan adonan.", "Goreng sampai kuning keemasan."],
-      favorite: true
+      ingredients: [
+        "3 buah pisang",
+        "100 g tepung terigu",
+        "1 sdm gula",
+        "Air secukupnya",
+        "Minyak untuk menggoreng",
+      ],
+      steps: [
+        "Campur tepung, gula, dan air.",
+        "Potong pisang sesuai selera.",
+        "Baluri pisang dengan adonan.",
+        "Goreng sampai kuning keemasan.",
+      ],
+      favorite: true,
     },
     {
       id: 4,
@@ -45,9 +77,20 @@
       description: "Tumis sayur cepat dengan bumbu sederhana.",
       servings: 3,
       time: 10,
-      ingredients: ["1 ikat kangkung", "3 siung bawang putih", "1 sdm saus tiram", "2 sdm minyak", "Garam secukupnya"],
-      steps: ["Petik dan cuci kangkung.", "Iris bawang putih lalu tumis sampai harum.", "Masukkan kangkung dan saus tiram.", "Aduk sampai layu, lalu sajikan."],
-      favorite: false
+      ingredients: [
+        "1 ikat kangkung",
+        "3 siung bawang putih",
+        "1 sdm saus tiram",
+        "2 sdm minyak",
+        "Garam secukupnya",
+      ],
+      steps: [
+        "Petik dan cuci kangkung.",
+        "Iris bawang putih lalu tumis sampai harum.",
+        "Masukkan kangkung dan saus tiram.",
+        "Aduk sampai layu, lalu sajikan.",
+      ],
+      favorite: false,
     },
     {
       id: 5,
@@ -56,10 +99,20 @@
       description: "Minuman segar untuk menemani makan siang.",
       servings: 2,
       time: 5,
-      ingredients: ["1 kantong teh", "250 ml air panas", "1 sdm gula", "2 iris lemon", "Es batu secukupnya"],
-      steps: ["Seduh teh dengan air panas.", "Tambahkan gula lalu aduk.", "Masukkan irisan lemon dan es batu."],
-      favorite: false
-    }
+      ingredients: [
+        "1 kantong teh",
+        "250 ml air panas",
+        "1 sdm gula",
+        "2 iris lemon",
+        "Es batu secukupnya",
+      ],
+      steps: [
+        "Seduh teh dengan air panas.",
+        "Tambahkan gula lalu aduk.",
+        "Masukkan irisan lemon dan es batu.",
+      ],
+      favorite: false,
+    },
   ];
 
   try {
@@ -77,15 +130,18 @@
     }
 
     const mergedCategories = [...data.categories];
-    categories.forEach(category => {
+    categories.forEach((category) => {
       if (!mergedCategories.includes(category)) mergedCategories.push(category);
     });
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      ...data,
-      categories: mergedCategories,
-      recipes: sampleRecipes
-    }));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        ...data,
+        categories: mergedCategories,
+        recipes: sampleRecipes,
+      }),
+    );
     localStorage.setItem(SEEDED_KEY, "true");
   } catch (error) {
     console.warn("Contoh data MASAKin tidak dapat dimuat:", error);

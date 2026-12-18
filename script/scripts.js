@@ -16,14 +16,14 @@ const recipes = {
       "1 piring nasi putih",
       "1 butir telur",
       "2 siung bawang putih",
-      "2 sendok makan kecap manis"
+      "2 sendok makan kecap manis",
     ],
     steps: [
       "Cincang bawang putih.",
       "Tumis bawang putih sampai harum.",
       "Masukkan telur, lalu orak-arik.",
-      "Masukkan nasi dan kecap, lalu aduk sampai rata."
-    ]
+      "Masukkan nasi dan kecap, lalu aduk sampai rata.",
+    ],
   },
   "sup-ayam": {
     name: "Sup ayam",
@@ -35,14 +35,14 @@ const recipes = {
       "1 buah wortel",
       "1 buah kentang",
       "1 batang daun bawang",
-      "750 ml air"
+      "750 ml air",
     ],
     steps: [
       "Potong ayam dan sayuran menjadi ukuran kecil.",
       "Rebus ayam sampai matang dan kaldunya keluar.",
       "Masukkan wortel dan kentang, lalu masak sampai empuk.",
-      "Tambahkan daun bawang, lalu bumbui sesuai selera."
-    ]
+      "Tambahkan daun bawang, lalu bumbui sesuai selera.",
+    ],
   },
   "pisang-goreng": {
     name: "Pisang goreng",
@@ -54,32 +54,36 @@ const recipes = {
       "100 gram tepung terigu",
       "1 sendok makan gula",
       "Air secukupnya",
-      "Minyak untuk menggoreng"
+      "Minyak untuk menggoreng",
     ],
     steps: [
       "Campur tepung, gula, dan air sampai menjadi adonan.",
       "Potong pisang sesuai selera.",
       "Celupkan pisang ke dalam adonan.",
-      "Goreng sampai kuning keemasan, lalu tiriskan."
-    ]
-  }
+      "Goreng sampai kuning keemasan, lalu tiriskan.",
+    ],
+  },
 };
 
 function showRecipe(recipe) {
-  selectedRecipeId = Object.keys(recipes).find(id => recipes[id] === recipe);
+  selectedRecipeId = Object.keys(recipes).find((id) => recipes[id] === recipe);
   editingIngredientIndex = null;
   ingredientSearchTerm = "";
   renderRecipeDetail();
 }
 
 function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[character]));
+  return String(value).replace(
+    /[&<>"']/g,
+    (character) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[character],
+  );
 }
 
 function loadFavoriteData() {
@@ -96,8 +100,10 @@ function isHomeRecipeFavorite(recipeId) {
   try {
     const recipeName = recipes[recipeId]?.name?.toLocaleLowerCase("id");
     const data = loadFavoriteData();
-    return data.recipes.some(recipe =>
-      String(recipe.name || "").toLocaleLowerCase("id") === recipeName && recipe.favorite === true
+    return data.recipes.some(
+      (recipe) =>
+        String(recipe.name || "").toLocaleLowerCase("id") === recipeName &&
+        recipe.favorite === true,
     );
   } catch (error) {
     console.error("Status favorit gagal dibaca:", error);
@@ -112,30 +118,30 @@ function toggleHomeFavorite(recipeId) {
   try {
     const data = loadFavoriteData();
     const normalizedName = homeRecipe.name.toLocaleLowerCase("id");
-    const existing = data.recipes.find(recipe =>
-      String(recipe.name || "").toLocaleLowerCase("id") === normalizedName
+    const existing = data.recipes.find(
+      (recipe) => String(recipe.name || "").toLocaleLowerCase("id") === normalizedName,
     );
     let favorite;
     let nextRecipes;
 
     if (existing) {
       favorite = existing.favorite !== true;
-      nextRecipes = data.recipes.map(recipe => recipe.id === existing.id
-        ? { ...recipe, favorite }
-        : recipe);
+      nextRecipes = data.recipes.map((recipe) =>
+        recipe.id === existing.id ? { ...recipe, favorite } : recipe,
+      );
     } else {
       const category = recipeId === "pisang-goreng" ? "Camilan" : "Masakan Utama";
       if (!data.categories.includes(category)) data.categories.push(category);
       const time = Number(homeRecipe.time.match(/\d+/)?.[0]) || 30;
       const newRecipe = {
-        id: Math.max(0, ...data.recipes.map(recipe => Number(recipe.id) || 0)) + 1,
+        id: Math.max(0, ...data.recipes.map((recipe) => Number(recipe.id) || 0)) + 1,
         name: homeRecipe.name,
         category,
         description: homeRecipe.description,
         time,
         ingredients: [...homeRecipe.ingredients],
         steps: [...homeRecipe.steps],
-        favorite: true
+        favorite: true,
       };
       favorite = true;
       nextRecipes = [newRecipe, ...data.recipes];
@@ -151,18 +157,19 @@ function toggleHomeFavorite(recipeId) {
 }
 
 function updateHomeFavoriteButtons() {
-  document.querySelectorAll("[data-home-favorite]").forEach(button => {
+  document.querySelectorAll("[data-home-favorite]").forEach((button) => {
     const favorite = isHomeRecipeFavorite(button.dataset.homeFavorite);
     button.setAttribute("aria-pressed", String(favorite));
     button.textContent = favorite ? "★ Hapus favorit" : "☆ Tambah favorit";
   });
 
-  const favoriteCountCard = [...document.querySelectorAll(".stat-card")]
-    .find(card => card.querySelector("p")?.textContent.trim() === "Menu favorit");
+  const favoriteCountCard = [...document.querySelectorAll(".stat-card")].find(
+    (card) => card.querySelector("p")?.textContent.trim() === "Menu favorit",
+  );
   if (favoriteCountCard) {
     try {
       favoriteCountCard.querySelector("strong").textContent = String(
-        loadFavoriteData().recipes.filter(recipe => recipe.favorite === true).length
+        loadFavoriteData().recipes.filter((recipe) => recipe.favorite === true).length,
       ).padStart(2, "0");
     } catch (error) {
       console.error("Jumlah favorit gagal dimuat:", error);
@@ -204,24 +211,30 @@ function renderRecipeDetail(shouldScrollToTop = true) {
             data-ingredient-search
           >
           <ul class="editable-list ingredient-list">
-            ${visibleIngredients.length ? visibleIngredients.map(({ item, index }) => {
-              if (editingIngredientIndex === index) {
-                return `<li class="ingredient-item">
+            ${
+              visibleIngredients.length
+                ? visibleIngredients
+                    .map(({ item, index }) => {
+                      if (editingIngredientIndex === index) {
+                        return `<li class="ingredient-item">
                   <form class="inline-form" data-edit-ingredient="${index}">
                     <input class="text-input" name="ingredient" value="${escapeHtml(item)}" required>
                     <button class="small-button" type="submit">Simpan</button>
                     <button class="small-button" type="button" data-cancel-edit>Batal</button>
                   </form>
                 </li>`;
-              }
-              return `<li class="ingredient-item">
+                      }
+                      return `<li class="ingredient-item">
                 <span>${escapeHtml(item)}</span>
                 <span class="item-actions">
                   <button class="small-button" type="button" data-edit-ingredient="${index}">Ubah</button>
                   <button class="small-button" type="button" data-delete-ingredient="${index}">Hapus</button>
                 </span>
               </li>`;
-            }).join("") : `<li class="empty-result">Bahan tidak ditemukan.</li>`}
+                    })
+                    .join("")
+                : `<li class="empty-result">Bahan tidak ditemukan.</li>`
+            }
           </ul>
           <form class="add-form" data-add-ingredient>
             <label class="field-label" for="new-ingredient">Tambah bahan</label>
@@ -234,7 +247,7 @@ function renderRecipeDetail(shouldScrollToTop = true) {
         <section class="detail-panel" id="detail-langkah">
           <h2>Langkah memasak</h2>
           <ol class="editable-list">
-            ${recipe.steps.map(step => `<li>${escapeHtml(step)}</li>`).join("")}
+            ${recipe.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
           </ol>
         </section>
       </div>
@@ -248,10 +261,11 @@ function renderRecipeDetail(shouldScrollToTop = true) {
   if (shouldScrollToTop) window.scrollTo(0, 0);
 }
 
-main.addEventListener("click", event => {
+main.addEventListener("click", (event) => {
   const favoriteButton = event.target.closest("[data-home-favorite], [data-toggle-home-favorite]");
   if (favoriteButton) {
-    const recipeId = favoriteButton.dataset.homeFavorite || favoriteButton.dataset.toggleHomeFavorite;
+    const recipeId =
+      favoriteButton.dataset.homeFavorite || favoriteButton.dataset.toggleHomeFavorite;
     const favorite = toggleHomeFavorite(recipeId);
     if (favorite !== null) {
       updateHomeFavoriteButtons();
@@ -302,7 +316,7 @@ main.addEventListener("click", event => {
   }
 });
 
-document.querySelector(".sidebar nav").addEventListener("click", event => {
+document.querySelector(".sidebar nav").addEventListener("click", (event) => {
   const sectionLink = event.target.closest("[data-section]");
   if (main.dataset.view === "detail" && sectionLink) {
     event.preventDefault();
@@ -317,7 +331,7 @@ document.querySelector(".sidebar nav").addEventListener("click", event => {
   }
 });
 
-main.addEventListener("submit", event => {
+main.addEventListener("submit", (event) => {
   const addForm = event.target.closest("[data-add-ingredient]");
   if (addForm) {
     event.preventDefault();
@@ -345,7 +359,7 @@ main.addEventListener("submit", event => {
   }
 });
 
-main.addEventListener("input", event => {
+main.addEventListener("input", (event) => {
   if (event.target.matches("[data-ingredient-search]")) {
     ingredientSearchTerm = event.target.value;
     const cursorPosition = event.target.selectionStart;

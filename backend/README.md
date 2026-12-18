@@ -20,6 +20,7 @@ Backend ini memakai MySQL/MariaDB melalui PDO. phpMyAdmin digunakan untuk mengim
    ```
 
    Jika MySQL memakai kata sandi, tambahkan `-p` setelah `-u root`. Jangan jalankan migrasi foto pada database baru yang telah dibuat dari `database.sql`.
+
 4. Salin `backend/config.example.php` menjadi `backend/config.php`, lalu sesuaikan host, nama database, username, dan password MySQL lokal.
 5. Pastikan ekstensi `pdo_mysql` aktif di PHP XAMPP.
 6. Buka `http://localhost/MASAKin-FE/backend/api/data.php`. Hasil awal berupa JSON kategori, resep, profil, dan daftar belanja.
@@ -28,15 +29,15 @@ Backend ini memakai MySQL/MariaDB melalui PDO. phpMyAdmin digunakan untuk mengim
 API menyediakan `GET` untuk membaca dan `PUT` untuk menyimpan data kategori, resep, profil, dan daftar belanja dalam satu transaksi. Nama field API, tabel dan kolom MySQL, serta variabel API PHP dan penghubung database menggunakan bahasa Indonesia. Frontend menerjemahkan data ke format internalnya saat membaca dan menulis API.
 
 ```js
-fetch('/MASAKin-FE/backend/api/data.php', {
-  method: 'PUT',
-  headers: { 'Content-Type': 'application/json' },
+fetch("/MASAKin-FE/backend/api/data.php", {
+  method: "PUT",
+  headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
-    kategori: ['Masakan Utama'],
+    kategori: ["Masakan Utama"],
     resep: [],
-    namaProfil: 'Dapur keluarga',
-    daftarBelanja: []
-  })
+    namaProfil: "Dapur keluarga",
+    daftarBelanja: [],
+  }),
 });
 ```
 

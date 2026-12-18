@@ -13,21 +13,31 @@
   const recipeIngredientSummary = document.getElementById("recipe-ingredient-summary");
 
   if (
-    !summaryCards || !summaryUpdated || !categorySummary || !ingredientFilter ||
-    !clearIngredientFilter || !ingredientStatus || !ingredientSummary ||
-    !recipeStatus || !recipeIngredientSummary
+    !summaryCards ||
+    !summaryUpdated ||
+    !categorySummary ||
+    !ingredientFilter ||
+    !clearIngredientFilter ||
+    !ingredientStatus ||
+    !ingredientSummary ||
+    !recipeStatus ||
+    !recipeIngredientSummary
   ) {
     throw new Error("Elemen rekapitulasi tidak ditemukan di rekapitulasibahan.html.");
   }
 
   function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[character]);
+    return String(value ?? "").replace(
+      /[&<>"']/g,
+      (character) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[character],
+    );
   }
 
   function loadData() {
@@ -55,28 +65,33 @@
 
   function ingredientsOf(recipe) {
     if (!Array.isArray(recipe.ingredients)) return [];
-    return recipe.ingredients.map(ingredient => {
-      if (typeof ingredient === "string") {
-        const value = ingredient.trim();
-        const match = value.match(/^(\d+(?:[.,]\d+)?(?:\/\d+)?)\s+(\S+)\s+(.+)$/);
-        const details = match
-          ? { name: match[3], quantity: match[1], unit: match[2] }
-          : { name: value, quantity: "", unit: "" };
-        return { ...details, display: [details.quantity, details.unit, details.name].filter(Boolean).join(" ") };
-      }
-      if (!ingredient || typeof ingredient !== "object") return null;
-      const name = String(ingredient.name || ingredient.ingredient || "").trim();
-      const quantity = String(ingredient.quantity ?? ingredient.amount ?? "").trim();
-      const unit = String(ingredient.unit || "").trim();
-      return { name, quantity, unit, display: [quantity, unit, name].filter(Boolean).join(" ") };
-    }).filter(ingredient => ingredient?.name);
+    return recipe.ingredients
+      .map((ingredient) => {
+        if (typeof ingredient === "string") {
+          const value = ingredient.trim();
+          const match = value.match(/^(\d+(?:[.,]\d+)?(?:\/\d+)?)\s+(\S+)\s+(.+)$/);
+          const details = match
+            ? { name: match[3], quantity: match[1], unit: match[2] }
+            : { name: value, quantity: "", unit: "" };
+          return {
+            ...details,
+            display: [details.quantity, details.unit, details.name].filter(Boolean).join(" "),
+          };
+        }
+        if (!ingredient || typeof ingredient !== "object") return null;
+        const name = String(ingredient.name || ingredient.ingredient || "").trim();
+        const quantity = String(ingredient.quantity ?? ingredient.amount ?? "").trim();
+        const unit = String(ingredient.unit || "").trim();
+        return { name, quantity, unit, display: [quantity, unit, name].filter(Boolean).join(" ") };
+      })
+      .filter((ingredient) => ingredient?.name);
   }
 
   function createIngredientSummary(recipes) {
     const ingredients = new Map();
-    recipes.forEach(recipe => {
+    recipes.forEach((recipe) => {
       const seenInRecipe = new Set();
-      ingredientsOf(recipe).forEach(ingredient => {
+      ingredientsOf(recipe).forEach((ingredient) => {
         const key = ingredient.name.toLocaleLowerCase("id");
         if (seenInRecipe.has(key)) return;
         seenInRecipe.add(key);
@@ -87,45 +102,53 @@
       });
     });
     return [...ingredients.values()].sort((first, second) =>
-      first.name.localeCompare(second.name, "id")
+      first.name.localeCompare(second.name, "id"),
     );
   }
 
   function renderCategorySummary(data) {
     const counts = new Map();
-    data.categories.forEach(category => {
+    data.categories.forEach((category) => {
       if (typeof category === "string" && category.trim()) counts.set(category, 0);
     });
-    data.recipes.forEach(recipe => {
-      const category = typeof recipe.category === "string" && recipe.category.trim()
-        ? recipe.category
-        : "Tanpa kategori";
+    data.recipes.forEach((recipe) => {
+      const category =
+        typeof recipe.category === "string" && recipe.category.trim()
+          ? recipe.category
+          : "Tanpa kategori";
       counts.set(category, (counts.get(category) || 0) + 1);
     });
 
     const entries = [...counts.entries()].sort((first, second) =>
-      first[0].localeCompare(second[0], "id")
+      first[0].localeCompare(second[0], "id"),
     );
     categorySummary.innerHTML = entries.length
-      ? entries.map(([category, count]) => `
+      ? entries
+          .map(
+            ([category, count]) => `
           <li class="recipe-item">
             <div class="recipe-details"><strong>${escapeHTML(category)}</strong></div>
             <span class="favorite-count">${count} resep</span>
           </li>
-        `).join("")
+        `,
+          )
+          .join("")
       : `<li class="empty-state">Belum ada kategori atau resep.</li>`;
   }
 
   function renderIngredientSummary(ingredients) {
     const query = ingredientFilter.value.trim().toLocaleLowerCase("id");
-    const matching = ingredients.filter(item =>
-      item.name.toLocaleLowerCase("id").includes(query) ||
-      item.recipes.some(name => name.toLocaleLowerCase("id").includes(query))
+    const matching = ingredients.filter(
+      (item) =>
+        item.name.toLocaleLowerCase("id").includes(query) ||
+        item.recipes.some((name) => name.toLocaleLowerCase("id").includes(query)),
     );
 
     ingredientStatus.textContent = `${matching.length} dari ${ingredients.length} bahan ditampilkan.`;
     ingredientSummary.innerHTML = matching.length
-      ? matching.map(item => `
+      ? matching
+          .map(
+            (item) => `
           <li class="recipe-item">
             <div class="recipe-details">
               <strong>${escapeHTML(item.name)}</strong>
@@ -133,7 +156,9 @@
               <p>${item.recipes.map(escapeHTML).join(", ")}</p>
             </div>
           </li>
-        `).join("")
+        `,
+          )
+          .join("")
       : `<li class="empty-state">${
           ingredients.length
             ? "Bahan atau resep tidak ditemukan."
@@ -143,34 +168,40 @@
 
   function renderRecipeIngredients(recipes) {
     const query = ingredientFilter.value.trim().toLocaleLowerCase("id");
-    const matchingRecipes = recipes.filter(recipe => {
+    const matchingRecipes = recipes.filter((recipe) => {
       const ingredients = ingredientsOf(recipe);
       const searchable = [
         recipe.name || "",
         recipe.category || "",
         recipe.description || "",
-        ...ingredients.map(ingredient => ingredient.display)
-      ].join(" ").toLocaleLowerCase("id");
+        ...ingredients.map((ingredient) => ingredient.display),
+      ]
+        .join(" ")
+        .toLocaleLowerCase("id");
       return searchable.includes(query);
     });
 
     recipeStatus.textContent = `${matchingRecipes.length} dari ${recipes.length} resep ditampilkan.`;
     recipeIngredientSummary.innerHTML = matchingRecipes.length
-      ? matchingRecipes.map(recipe => {
-          const ingredients = ingredientsOf(recipe);
-          return `
+      ? matchingRecipes
+          .map((recipe) => {
+            const ingredients = ingredientsOf(recipe);
+            return `
             <li class="recipe-item" data-recipe-detail="${Number(recipe.id)}" tabindex="0" role="button" aria-label="Lihat detail ${escapeHTML(recipe.name || "Resep tanpa nama")}">
               <div class="recipe-details">
                 <strong>${escapeHTML(recipe.name || "Resep tanpa nama")}</strong>
                 <span class="recipe-meta">${escapeHTML(recipe.category || "Tanpa kategori")} · ${Number(recipe.time) || 0} menit</span>
                 <p>${escapeHTML(recipe.description || "Belum ada deskripsi.")}</p>
-                <p><strong>Bahan untuk resep ini:</strong> ${ingredients.length
-                  ? ingredients.map(ingredient => escapeHTML(ingredient.display)).join(", ")
-                  : "Belum ada bahan yang dicatat."}</p>
+                <p><strong>Bahan untuk resep ini:</strong> ${
+                  ingredients.length
+                    ? ingredients.map((ingredient) => escapeHTML(ingredient.display)).join(", ")
+                    : "Belum ada bahan yang dicatat."
+                }</p>
               </div>
             </li>
           `;
-        }).join("")
+          })
+          .join("")
       : `<li class="empty-state">${
           recipes.length
             ? "Resep atau bahan tidak ditemukan."
@@ -195,9 +226,9 @@
     const ingredients = createIngredientSummary(data.recipes);
     const ingredientUses = ingredients.reduce(
       (total, ingredient) => total + ingredient.recipes.length,
-      0
+      0,
     );
-    const favoriteCount = data.recipes.filter(recipe => recipe.favorite === true).length;
+    const favoriteCount = data.recipes.filter((recipe) => recipe.favorite === true).length;
 
     summaryCards.innerHTML = `
       <article class="summary-card col-12 col-sm-6 col-xl-3"><strong>${data.recipes.length}</strong><span>Resep</span></article>
@@ -217,7 +248,7 @@
     render();
     ingredientFilter.focus();
   });
-  window.addEventListener("storage", event => {
+  window.addEventListener("storage", (event) => {
     if (event.key === STORAGE_KEY) render();
   });
 
