@@ -1758,7 +1758,6 @@ button:focus-visible {
   cursor: pointer;
 }
 
-/* ===== Sidebar sama dengan navbar ===== */
 .sidebar { background: #62432f; border-color: #62432f; }
 .sidebar .nav-link { color: #f3e9df; }
 .sidebar .nav-link > span { color: #e3cdbd; }
@@ -1771,3 +1770,12 @@ button:focus-visible {
 .sidebar .sidebar-note p { color: #eaded4; }
 .sidebar .sidebar-note a { color: #ffe0a8; }
 .sidebar .sidebar-copyright { color: #d7c4b7; }
+
+
+
+.stat-card { border-top: 3px solid #62432f; }
+
+
+.recipe-card { border-top: 3px solid #62432f; }
+a.recipe-card,
+.recipe-card a { text-decoration: none; }
