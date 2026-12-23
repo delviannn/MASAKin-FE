@@ -12,62 +12,84 @@
 
     <link rel="stylesheet" href="../style/bootstrap-theme.css" />
     <link rel="stylesheet" href="../style/kategori.css" />
+    <link rel="stylesheet" href="../style/styles.css" />
+    <link rel="stylesheet" href="../style/rekap-dashboard.css" />
     <link rel="stylesheet" href="../style/dashboard-return.css" />
     <title>Rekapitulasi Kategori dan Resep — MASAKin</title>
   </head>
   <body>
-    <nav class="site-navbar navbar navbar-expand-lg" aria-label="Navigasi utama">
-      <a class="site-brand" href="index.html"
-        ><img src="../assets/masakin-logo.png" alt="" /> <span>MASAKin</span></a
-      >
-      <div class="site-nav-links nav flex-column">
-        <a href="index.html">Beranda</a><a href="kelola-resep.html">Resep</a
-        ><a href="filterbahan.html">Cari resep</a><a href="favorit.html">Favorit</a
-        ><a href="daftar-belanja.html">Daftar belanja</a><a href="laporan.html">Laporan</a
-        ><a href="rekapitulasibahan.html">Rekap bahan</a
-        ><a href="rekapitulasikategori.html" aria-current="page">Rekap kategori</a
-        ><a href="rekapitulasifavorit.html">Rekap favorit</a><a href="profil.html">Profil</a>
+    <aside class="sidebar d-flex flex-column">
+      <a class="brand" href="index.html" aria-label="MASAKin, beranda">
+        <img class="brand-logo" src="../assets/masakin-logo.png" alt="Logo MASAKin" />
+      </a>
+      <nav class="sidebar-nav nav flex-column" aria-label="Navigasi utama">
+        <a class="nav-link" href="index.html"><span aria-hidden="true">&#8962;</span> Beranda</a>
+        <a class="nav-link" href="kelola-resep.html"><span aria-hidden="true">&#9635;</span> Resep</a>
+        <a class="nav-link" href="filterbahan.html"><span aria-hidden="true">&#8981;</span> Cari Resep</a>
+        <a class="nav-link" href="favorit.html"><span aria-hidden="true">&#9825;</span> Favorit</a>
+        <a class="nav-link" href="daftar-belanja.html"><span aria-hidden="true">&#9638;</span> Daftar Belanja</a>
+        <a class="nav-link" href="laporan.html"><span aria-hidden="true">&#9637;</span> Laporan</a>
+        <a class="nav-link" href="rekapitulasibahan.html"><span aria-hidden="true">&#9634;</span> Rekap Bahan</a>
+        <a class="nav-link active" aria-current="page" href="rekapitulasikategori.html"><span aria-hidden="true">&#9637;</span> Rekap Kategori</a>
+        <a class="nav-link" href="rekapitulasifavorit.html"><span aria-hidden="true">&#9825;</span> Rekap Favorit</a>
+        <a class="nav-link" href="profil.html"><span aria-hidden="true">&#9673;</span> Profil</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">&#10022;</span>
+        <strong>Masak lebih mudah</strong>
+        <p>Simpan resep keluarga dan temukan inspirasi untuk hari ini.</p>
+        <a href="index.html">Kembali ke beranda <span aria-hidden="true">&#8594;</span></a>
       </div>
-    </nav>
-    <main class="manager container py-4">
-      <header class="page-header">
-        <span class="badge">MASAKin</span>
-        <h1>Rekapitulasi Kategori dan Resep</h1>
-        <p class="description">
-          Lihat jumlah kategori, jumlah resep, dan resep yang termasuk dalam setiap kategori.
-        </p>
+      <p class="sidebar-copyright">MASAKin &#183; Resep jadi cerita.</p>
+    </aside>
+    <div class="main-content container-fluid">
+      <header class="topbar d-flex align-items-center justify-content-between">
+        <div class="mobile-brand"><img src="../assets/masakin-logo.png" alt="" /> MASAKin</div>
+        <p class="topbar-greeting">Dapur keluarga <span aria-hidden="true">&#8964;</span></p>
+        <a class="avatar" href="profil.html" aria-label="Buka profil">D</a>
       </header>
-
-      <section class="card panel" aria-labelledby="category-summary-heading">
-        <div class="section-heading">
+      <main class="manager">
+        <header class="page-header welcome-row">
           <div>
-            <h2 id="category-summary-heading">Ringkasan</h2>
-            <p id="summary-updated" aria-live="polite"></p>
+            <p class="eyebrow">REKAP DAPUR</p>
+            <h1>Rekapitulasi Kategori dan Resep <span aria-hidden="true">&#10022;</span></h1>
+            <p class="welcome-copy">
+            Lihat jumlah kategori, jumlah resep, dan resep yang termasuk dalam setiap kategori.
+            </p>
           </div>
-        </div>
-        <div id="summary-cards" class="summary-cards row g-3" aria-live="polite"></div>
-      </section>
+        </header>
 
-      <section class="card panel" aria-labelledby="details-heading">
-        <h2 id="details-heading">Detail Kategori dan Resep</h2>
-        <form id="category-search-form" class="filter-form row g-3">
-          <label for="category-search">Cari kategori atau nama resep</label>
-          <input
-            class="form-control"
-            id="category-search"
-            type="search"
-            placeholder="Ketik nama kategori atau resep"
-          />
-          <div class="form-actions d-flex flex-wrap gap-2">
-            <button id="clear-search" class="btn btn-outline-secondary secondary" type="button">
-              Atur ulang
-            </button>
+        <section class="card panel" aria-labelledby="category-summary-heading">
+          <div class="section-heading">
+            <div>
+              <h2 id="category-summary-heading">Ringkasan</h2>
+              <p id="summary-updated" aria-live="polite"></p>
+            </div>
           </div>
-        </form>
-        <p id="result-status" class="result-count" aria-live="polite"></p>
-        <div id="category-recipe-list" class="category-recipe-list"></div>
-      </section>
-    </main>
+          <div id="summary-cards" class="summary-cards row g-3" aria-live="polite"></div>
+        </section>
+
+        <section class="card panel" aria-labelledby="details-heading">
+          <h2 id="details-heading">Detail Kategori dan Resep</h2>
+          <form id="category-search-form" class="filter-form row g-3">
+            <label for="category-search">Cari kategori atau nama resep</label>
+            <input
+              class="form-control"
+              id="category-search"
+              type="search"
+              placeholder="Ketik nama kategori atau resep"
+            />
+            <div class="form-actions d-flex flex-wrap gap-2">
+              <button id="clear-search" class="btn btn-outline-secondary secondary" type="button">
+                Atur ulang
+              </button>
+            </div>
+          </form>
+          <p id="result-status" class="result-count" aria-live="polite"></p>
+          <div id="category-recipe-list" class="category-recipe-list"></div>
+        </section>
+      </main>
+    </div>
     <script type="application/x-masakin-app" data-src="../script/sample-data.js"></script>
     <script type="application/x-masakin-app" data-src="../script/rekapitulasikategori.js"></script>
     <script type="application/x-masakin-app" data-src="../script/foto.js"></script>
