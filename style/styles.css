@@ -1779,3 +1779,7 @@ button:focus-visible {
 .recipe-card { border-top: 3px solid #62432f; }
 a.recipe-card,
 .recipe-card a { text-decoration: none; }
+
+a:has(.recipe-card),
+.recipe-card,
+.recipe-card * { text-decoration: none !important; }
