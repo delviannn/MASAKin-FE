@@ -1757,3 +1757,17 @@ button:focus-visible {
   background-size: 14px;
   cursor: pointer;
 }
+
+/* ===== Sidebar sama dengan navbar ===== */
+.sidebar { background: #62432f; border-color: #62432f; }
+.sidebar .nav-link { color: #f3e9df; }
+.sidebar .nav-link > span { color: #e3cdbd; }
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active { background: #7d5a42; color: #ffe0a8; }
+.sidebar .nav-link:hover > span,
+.sidebar .nav-link.active > span { color: #ffe0a8; }
+.sidebar .sidebar-note { background: #6f4e38; border-color: #8a6750; }
+.sidebar .sidebar-note strong { color: #fff3e0; }
+.sidebar .sidebar-note p { color: #eaded4; }
+.sidebar .sidebar-note a { color: #ffe0a8; }
+.sidebar .sidebar-copyright { color: #d7c4b7; }
