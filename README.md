@@ -1,23 +1,32 @@
 # MASAKin
 
-MASAKin adalah buku resep keluarga berbasis web untuk menyimpan resep, bahan, langkah memasak, dan kategori dalam satu tempat.
+MASAKin adalah website untuk menyimpan resep masakan keluarga. Di website ini, pengguna bisa menambah resep, menulis bahan dan langkah memasak, lalu mencari resep yang sudah disimpan.
 
 ## Fitur
 
-- Tambah, lihat, ubah, dan hapus kategori serta resep.
-- Kelola bahan dengan nama, jumlah, dan satuan; tambah, ubah, hapus, dan urutkan langkah memasak.
-- Cari resep berdasarkan nama, kategori, atau bahan.
-- Tandai resep sebagai favorit dan lihat rekap resep per kategori maupun daftar favorit.
-- Buat daftar belanja dari bahan resep yang dipilih.
+- Menambah, mengubah, dan menghapus resep.
+- Menyimpan resep ke kategori, seperti Masakan Utama dan Camilan.
+- Menandai resep sebagai favorit.
+- Mencari resep berdasarkan nama atau bahan.
+- Melihat daftar belanja dan ringkasan resep.
 
-## Menjalankan aplikasi
+## Menjalankan website tanpa database
 
-Buka `index.html` atau sajikan folder proyek ini menggunakan web server. Halaman awal langsung membuka dashboard; aplikasi tidak memakai login. Untuk versi database di branch `feature/mysql-php-backend`, ikuti [panduan backend](backend/README.md). Tidak diperlukan proses build. Bootstrap 5.3.8 dimuat dari CDN, jadi koneksi internet diperlukan untuk styling dan komponen Bootstrap.
+1. Download atau salin folder proyek ini ke komputer.
+2. Buka file `index.html` di browser. File itu akan membuka halaman utama MASAKin.
+3. Resep contoh akan muncul saat pertama kali dibuka.
 
-Contoh resep akan dimuat pada penggunaan pertama. Versi awal menyimpan resep, kategori, profil, dan daftar belanja di `localStorage` browser. Branch `feature/mysql-php-backend` menambahkan versi PHP/MySQL; lihat [panduan backend](backend/README.md) untuk menjalankannya dengan XAMPP.
+Pada cara ini, data disimpan di browser yang sedang digunakan. Kalau browser atau komputer berbeda, datanya juga berbeda.
 
-## Catatan keamanan
+## Menjalankan website dengan MySQL
 
-Aplikasi tidak menggunakan akun atau login. Versi database lokal belum memiliki autentikasi API, jadi hanya cocok untuk pengembangan lokal. Jangan menyimpan informasi sensitif di aplikasi. Nilai yang ditampilkan sebagai teks pada halaman di-escape untuk mencegah input pengguna diperlakukan sebagai markup HTML.
+Versi database memakai PHP dan MySQL dari XAMPP. Jalankan Apache dan MySQL, lalu ikuti langkah di [panduan backend](backend/README.md). Setelah siap, buka `http://localhost/MASAKin-FE/app/index.html`.
 
-Pratinjau: [MASAKin](https://delviannn.github.io/MASAKin-FE)
+## Teknologi yang dipakai
+
+- HTML untuk isi halaman.
+- CSS untuk mengatur tampilan.
+- JavaScript untuk tombol dan fitur website.
+- PHP dan MySQL untuk versi yang memakai database.
+
+Pratinjau website: [MASAKin di GitHub Pages](https://delviannn.github.io/MASAKin-FE)
