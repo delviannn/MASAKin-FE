@@ -28,5 +28,3 @@ Versi database memakai PHP dan MySQL dari XAMPP. Jalankan Apache dan MySQL, lalu
 - CSS untuk mengatur tampilan.
 - JavaScript untuk tombol dan fitur website.
 - PHP dan MySQL untuk versi yang memakai database.
-
-Pratinjau website: [MASAKin di GitHub Pages](https://delviannn.github.io/MASAKin-FE)
