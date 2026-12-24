@@ -1783,3 +1783,5 @@ a.recipe-card,
 a:has(.recipe-card),
 .recipe-card,
 .recipe-card * { text-decoration: none !important; }
+
+.recipe-image { min-height: 220px; }
